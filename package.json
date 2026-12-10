@@ -1,5 +1,5 @@
 {
-  "name": "barynt-site",
+  "name": "barynt-homepage",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,6 +12,7 @@
     "@astrojs/starlight": "0.42.7",
     "astro": "7.4.4",
     "marked": "14.1.4",
+    "pagefind": "1.5.2",
     "sharp": "0.35.5"
   }
 }

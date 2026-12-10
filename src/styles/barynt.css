@@ -116,3 +116,26 @@ site-search button[data-open-modal] { border-radius: 999px; background: var(--b-
 .starlight-aside--danger { background: color-mix(in srgb, rgb(224 82 82) 18%, transparent); color: var(--b-on); }
 /* "not translated yet" notice as a soft pill */
 .content-panel p.sl-flex:has(> svg) { border: 0; border-radius: 999px; padding: 0.375rem 0.875rem; background: color-mix(in srgb, rgb(226 160 60) 18%, transparent); color: var(--b-on); width: fit-content; }
+
+/* ── Menu on a phone: the site's sections above the docs' pages
+   (Sidebar.astro), drawn like the start page's menu ── */
+.b-menu-top { display: none; }
+@media (max-width: 50rem) {
+  .b-head :is(.b-lang, #b-theme) { display: none; }
+  .b-menu-top { display: block; padding-bottom: 1rem; border-bottom: 1px solid var(--sl-color-hairline-shade); }
+  .b-menu-site { display: grid; gap: 0.125rem; }
+  /* Theme and language: quiet native pickers pinned to the menu's bottom. */
+  .sidebar-content > :has(> .b-prefs) { position: sticky; bottom: 0; margin: auto calc(-1 * var(--sl-sidebar-pad-x)) 0; padding: 0 calc(var(--sl-sidebar-pad-x) - 0.5rem) env(safe-area-inset-bottom, 0px); border-top: 1px solid var(--sl-color-hairline-shade); background: var(--sl-color-black); }
+  .b-prefs { display: flex; gap: 0.25rem; padding: 0.5rem 0; }
+  .b-pick { position: relative; display: inline-flex; align-items: center; color: var(--b-on-var); }
+  .b-pick:hover, .b-pick:focus-within { color: var(--b-on); }
+  .b-pick svg { position: absolute; pointer-events: none; width: 1rem; height: 1rem; left: 0.75rem; }
+  .b-pick .chev { left: auto; right: 0.5rem; width: 0.875rem; height: 0.875rem; }
+  .b-pick select { appearance: none; min-height: 2.75rem; padding: 0 1.75rem 0 2.25rem; border: 0; border-radius: 0.625rem; background: transparent; font: 400 0.875rem var(--sl-font); color: inherit; cursor: pointer; }
+  .b-pick select:hover { background: var(--b-low); }
+  .b-pick option { background: var(--b-low); color: var(--b-on); }
+  .b-menu-site a { display: flex; align-items: center; gap: 0.5rem; padding: 0.625rem 0.75rem; border-radius: 0.625rem; text-decoration: none; font-size: 1rem; line-height: 1.4; color: var(--b-on-var); }
+  .b-menu-site a:hover { color: var(--b-on); }
+  .b-menu-site a[aria-current="page"] { background: var(--b-primary-container); color: var(--b-on-primary-container); font-weight: 600; }
+  .b-menu-site svg { width: 1.125rem; height: 1.125rem; }
+}

@@ -1,0 +1,23 @@
+---
+// The docs' sidebar, and on a phone (where it is the menu) the site's
+// sections above it, so the menu reads the same as the start page's. Theme
+// and language sit at the menu's bottom (MobileMenuFooter.astro).
+import Default from "@astrojs/starlight/components/Sidebar.astro";
+
+const de = Astro.url.pathname.startsWith("/de/");
+const t = de
+  ? { site: "Website", product: "Produkt", docs: "Doku", log: "Changelog" }
+  : { site: "Site", product: "Product", docs: "Docs", log: "Changelog" };
+const home = de ? "/?lang=de" : "/?lang=en";
+---
+
+<div class="b-menu-top">
+  <nav class="b-menu-site" aria-label={t.site}>
+    <a href={home}>{t.product}</a>
+    <a href={de ? "/de/docs/getting-started/intro/" : "/docs/getting-started/intro/"} aria-current="page">{t.docs}</a>
+    <a href={`${home}#releases`}>{t.log}</a>
+    <a href="https://github.com/barynt-dev/barynt-web" target="_blank" rel="noopener"><svg><use href="#i-star" /></svg>GitHub</a>
+  </nav>
+</div>
+<Default />
+

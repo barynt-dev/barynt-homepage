@@ -154,7 +154,9 @@ p { margin: 0; }
   backdrop-filter: blur(14px) saturate(1.4);
   border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 60%, transparent);
 }
-.topbar .wrap { display: flex; align-items: center; gap: 1.25rem; height: 3.75rem; }
+/* The same bar as the docs (src/components/Header.astro): full width, the search in the middle. */
+.topbar .wrap { display: flex; align-items: center; gap: 1.25rem; height: 3.75rem; max-width: none; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+.searchwrap { flex: 1; display: flex; justify-content: center; min-width: 0; }
 .brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.1875rem; letter-spacing: -0.02em; text-decoration: none; }
 .brand svg { width: 1.75rem; height: 1.75rem; }
 .brand .tag { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0; padding: 0.125rem 0.4375rem; border-radius: var(--pill); background: var(--surface-container-high); color: var(--on-surface-variant); }
@@ -168,32 +170,114 @@ p { margin: 0; }
 .iconbtn svg, .btn svg, .ico { width: 1.125rem; height: 1.125rem; flex: none; }
 .stars { display: inline-flex; align-items: center; gap: 0.375rem; height: 2.25rem; padding: 0 0.875rem; border-radius: var(--pill); border: 1px solid var(--outline-variant); text-decoration: none; font-size: 0.875rem; font-weight: 600; }
 .stars:hover { background: var(--surface-container); }
-.burger { display: none; }
+/* The menu button and menu on a phone, as Starlight draws them in the docs */
+.burger { display: none; place-items: center; flex: none; width: 2rem; height: 2rem; padding: 0.5rem; border: 0; border-radius: 50%; background: var(--on-surface); color: var(--surface); box-shadow: 0 1px 1px rgb(0 0 0 / 0.11), 0 2px 2px rgb(0 0 0 / 0.11), 0 4px 4px rgb(0 0 0 / 0.11); cursor: pointer; }
+.burger svg { width: 1rem; height: 1rem; }
+.burger[aria-expanded="true"] { background: var(--on-surface-variant); box-shadow: none; }
+.burger[aria-expanded="true"] .open-menu, .burger:not([aria-expanded="true"]) .close-menu { display: none; }
+.mmenu { position: fixed; z-index: 19; inset: calc(3.75rem + env(safe-area-inset-top, 0px)) 0 0; overflow-y: auto; overscroll-behavior: contain; padding: 1rem max(1rem, env(safe-area-inset-left, 0px)) calc(2rem + env(safe-area-inset-bottom, 0px)); background: var(--surface); }
+body.menu-open { overflow: hidden; }
+/* one entry per line, like a page in the docs' sidebar */
+.mmenu-site { display: grid; gap: 0.125rem; }
+.mmenu-site a { display: flex; align-items: center; gap: 0.5rem; padding: 0.625rem 0.75rem; border-radius: 0.625rem; text-decoration: none; font-size: 1rem; line-height: 1.4; color: var(--on-surface-variant); }
+.mmenu-site a:hover { color: var(--on-surface); }
+.mmenu-site a[aria-current="page"] { background: var(--primary-container); color: var(--on-primary-container); font-weight: 600; }
+.mmenu-site .ico { width: 1.125rem; height: 1.125rem; }
+.mmenu { padding-top: 1.0625rem; }
+/* Theme and language: two quiet native pickers pinned to the menu's bottom. */
+.mmenu:not([hidden]) { display: flex; flex-direction: column; padding-bottom: 0; }
+.mprefs { position: sticky; bottom: 0; display: flex; gap: 0.25rem; margin: auto calc(-1 * max(1rem, env(safe-area-inset-left, 0px))) 0; padding: 0.5rem max(0.5rem, env(safe-area-inset-left, 0px)) calc(0.5rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--outline-variant); background: var(--surface); }
+.mpick { position: relative; display: inline-flex; align-items: center; color: var(--on-surface-variant); }
+.mpick:hover, .mpick:focus-within { color: var(--on-surface); }
+.mpick svg { position: absolute; pointer-events: none; width: 1rem; height: 1rem; }
+.mpick svg:first-child { left: 0.75rem; }
+.mpick .chev { right: 0.5rem; width: 0.875rem; height: 0.875rem; }
+.mpick select { appearance: none; min-height: 2.75rem; padding: 0 1.75rem 0 2.25rem; border: 0; border-radius: 0.625rem; background: transparent; font: 400 0.875rem var(--font-ui); color: inherit; cursor: pointer; }
+.mpick select:hover { background: var(--surface-container); }
+.mpick option { background: var(--surface-container); color: var(--on-surface); }
 /* Docs search (Pagefind, the index Starlight builds for /docs/) */
-.searchbtn { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.25rem; padding: 0 0.375rem 0 0.75rem; min-width: 13rem; border-radius: var(--pill); border: 1px solid var(--outline-variant); background: var(--surface-container-low); color: var(--on-surface-variant); font: 500 0.875rem var(--font-ui); cursor: pointer; }
+.searchbtn { display: inline-flex; align-items: center; gap: 0.5rem; width: 100%; max-width: 22rem; height: 2.5rem; padding: 0 0.875rem 0 0.75rem; border-radius: var(--pill); border: 1px solid var(--outline-variant); background: var(--surface-container-low); color: var(--on-surface-variant); font: 400 0.875rem var(--font-ui); cursor: pointer; }
 .searchbtn:hover { background: var(--surface-container); color: var(--on-surface); }
-.searchbtn kbd { margin-left: auto; padding: 0.125rem 0.4375rem; border-radius: var(--pill); background: var(--surface-container-high); font: 500 0.6875rem var(--font-mono); }
-@media (max-width: 1100px) { .searchbtn { min-width: 0; padding: 0; width: 2.25rem; justify-content: center; border: 0; background: transparent; } .searchbtn :is(.searchbtn-l, kbd) { display: none; } }
-.search-dlg { width: min(42rem, calc(100vw - 2rem)); max-height: min(36rem, calc(100dvh - 6rem)); margin: 4.5rem auto auto; padding: 1rem; border: 0; border-radius: var(--radius-widget); background: var(--surface-container-low); color: var(--on-surface); box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.35); overflow: auto; }
-.search-dlg::backdrop { background: rgb(0 0 0 / 0.45); backdrop-filter: blur(4px); }
-.search-dlg {
-  --pagefind-ui-scale: 0.85;
-  --pagefind-ui-primary: var(--primary);
-  --pagefind-ui-text: var(--on-surface);
-  --pagefind-ui-background: var(--surface-container-lowest);
-  --pagefind-ui-border: var(--outline-variant);
-  --pagefind-ui-tag: var(--surface-container-high);
-  --pagefind-ui-border-radius: 0.875rem;
-  --pagefind-ui-font: var(--font-ui);
+.searchbtn kbd { margin-left: auto; padding: 0; border: 0; background: none; box-shadow: none; font: 400 0.8125rem var(--font-ui); letter-spacing: 0.08em; color: inherit; }
+.searchbtn .ico { width: 1rem; height: 1rem; }
+.topbar :is(#theme, .stars, .burger) { margin-left: -0.5rem; }
+@media (max-width: 72rem) { .stars .stars-label { display: none; } .stars { width: 2.25rem; padding: 0; justify-content: center; } }
+@media (max-width: 50rem) {
+  .topbar .wrap { gap: 0.5rem; }
+  .searchwrap { justify-content: flex-end; }
+  .searchbtn { width: 2.25rem; padding: 0; justify-content: center; border: 0; background: transparent; }
+  .searchbtn :is(.searchbtn-l, kbd) { display: none; }
+  .stars { display: none !important; }
+  .topbar :is(.langbtn, #theme) { display: none; }
 }
-.search-dlg .pagefind-ui__result-link { color: var(--primary); }
-.search-dlg mark { background: color-mix(in srgb, var(--primary) 25%, transparent); color: inherit; }
-.search-close { position: absolute; top: 0.875rem; right: 0.875rem; }
-@media (max-width: 760px) { .search-dlg { margin-top: calc(env(safe-area-inset-top, 0px) + 0.5rem); max-height: calc(100dvh - 1rem); } }
+/* ── Search: the docs' dialog (Starlight's Search.astro), with the same
+   Pagefind index, so both search the docs and the changelog alike. ── */
+.search-dlg {
+  --sl-color-gray-1: var(--on-surface); --sl-color-gray-2: var(--on-surface-variant); --sl-color-gray-3: var(--outline); --sl-color-gray-4: var(--outline-variant);
+  --sl-color-gray-5: var(--surface-container-high); --sl-color-gray-6: var(--surface-container-low); --sl-color-black: var(--surface); --sl-color-white: var(--on-surface);
+  --sl-color-text: var(--on-surface-variant); --sl-color-text-accent: var(--primary); --sl-color-accent: rgb(0 105 114); --sl-color-accent-low: var(--primary-container); --sl-color-accent-high: var(--on-primary-container);
+  margin: 0; padding: 0; background-color: var(--sl-color-gray-6); border: 1px solid var(--sl-color-gray-5); color: var(--on-surface);
+  width: 100%; max-width: 100%; height: 100%; max-height: 100%;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.11), 0 2px 2px rgb(0 0 0 / 0.11), 0 4px 4px rgb(0 0 0 / 0.11), 0 8px 8px rgb(0 0 0 / 0.11), 0 16px 16px rgb(0 0 0 / 0.11);
+}
+.search-dlg[open] { display: flex; }
+.search-dlg::backdrop { background-color: rgb(23 25 29 / 0.66); -webkit-backdrop-filter: blur(0.25rem); backdrop-filter: blur(0.25rem); }
+.search-dlg .dialog-frame { position: relative; display: flex; overflow: auto; flex-direction: column; flex-grow: 1; gap: 1rem; padding: 1rem; }
+.search-dlg [data-close-modal] { position: absolute; z-index: 1; display: flex; align-items: center; align-self: flex-end; height: calc(64px * var(--pagefind-ui-scale)); padding: 0.25rem; border: 0; background: transparent; cursor: pointer; font: inherit; color: var(--sl-color-text-accent); }
+#searchUi {
+  --pagefind-ui-scale: 0.8;
+  --pagefind-ui-primary: var(--sl-color-text); --pagefind-ui-text: var(--sl-color-gray-2); --pagefind-ui-font: var(--font-ui);
+  --pagefind-ui-background: var(--sl-color-black); --pagefind-ui-border: var(--sl-color-gray-5); --pagefind-ui-border-width: 1px; --pagefind-ui-tag: var(--sl-color-gray-5);
+  --sl-search-cancel-space: 5rem;
+  --sl-search-result-spacing: calc(1.25rem * var(--pagefind-ui-scale));
+  --sl-search-result-pad-inline-start: calc(3.75rem * var(--pagefind-ui-scale));
+  --sl-search-result-pad-inline-end: calc(1.25rem * var(--pagefind-ui-scale));
+  --sl-search-result-pad-block: calc(0.9375rem * var(--pagefind-ui-scale));
+  --sl-search-result-nested-pad-block: calc(0.625rem * var(--pagefind-ui-scale));
+  --sl-search-corners: calc(0.3125rem * var(--pagefind-ui-scale));
+  --sl-search-page-icon-size: calc(1.875rem * var(--pagefind-ui-scale));
+  --sl-search-page-icon-inline-start: calc((var(--sl-search-result-pad-inline-start) - var(--sl-search-page-icon-size)) / 2);
+  --sl-search-tree-diagram-size: calc(2.5rem * var(--pagefind-ui-scale));
+  --sl-search-tree-diagram-inline-start: calc((var(--sl-search-result-pad-inline-start) - var(--sl-search-tree-diagram-size)) / 2);
+}
+:root[data-theme="light"] #searchUi { --pagefind-ui-tag: var(--sl-color-gray-6); }
+@media (min-width: 50rem) {
+  #searchUi { --sl-search-cancel-space: 0px; }
+  .search-dlg { margin: 4rem auto auto; border-radius: 0.5rem; width: 90%; max-width: 40rem; height: max-content; min-height: 15rem; max-height: calc(100% - 8rem); }
+  .search-dlg .dialog-frame { padding: 1.5rem; }
+  .search-dlg [data-close-modal] { display: none; }
+}
+body.search-open { overflow: hidden; }
+#searchUi .pagefind-ui__form::before { --pagefind-ui-text: var(--sl-color-gray-1); opacity: 1; }
+#searchUi .pagefind-ui__search-input { color: var(--sl-color-white); font-weight: 400; width: calc(100% - var(--sl-search-cancel-space)); }
+#searchUi input:focus { --pagefind-ui-border: var(--sl-color-accent); }
+#searchUi .pagefind-ui__search-clear { inset-inline-end: var(--sl-search-cancel-space); width: calc(60px * var(--pagefind-ui-scale)); padding: 0; background-color: transparent; overflow: hidden; }
+#searchUi .pagefind-ui__search-clear:focus { outline: 1px solid var(--sl-color-accent); }
+#searchUi .pagefind-ui__search-clear::before { content: ""; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m13.41 12 6.3-6.29a1 1 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1 1 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 .33 1.64 1 1 0 0 0 1.09-.22l6.29-6.3 6.29 6.3a1 1 0 0 0 1.64-.33 1 1 0 0 0-.22-1.09L13.41 12Z'/%3E%3C/svg%3E") center / 50% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m13.41 12 6.3-6.29a1 1 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1 1 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 .33 1.64 1 1 0 0 0 1.09-.22l6.29-6.3 6.29 6.3a1 1 0 0 0 1.64-.33 1 1 0 0 0-.22-1.09L13.41 12Z'/%3E%3C/svg%3E") center / 50% no-repeat; background-color: var(--sl-color-text-accent); display: block; width: 100%; height: 100%; }
+#searchUi .pagefind-ui__results > * + * { margin-top: var(--sl-search-result-spacing); }
+#searchUi .pagefind-ui__result { border: 0; padding: 0; }
+#searchUi .pagefind-ui__result-nested { position: relative; padding: var(--sl-search-result-nested-pad-block) var(--sl-search-result-pad-inline-end); padding-inline-start: var(--sl-search-result-pad-inline-start); }
+#searchUi .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)), #searchUi .pagefind-ui__result-nested { position: relative; background-color: var(--sl-color-black); }
+#searchUi .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):hover, #searchUi .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):focus-within, #searchUi .pagefind-ui__result-nested:hover, #searchUi .pagefind-ui__result-nested:focus-within { outline: 1px solid var(--sl-color-accent-high); }
+#searchUi .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):focus-within, #searchUi .pagefind-ui__result-nested:focus-within { background-color: var(--sl-color-accent-low); }
+#searchUi .pagefind-ui__result-thumb, #searchUi .pagefind-ui__result-inner { margin-top: 0; }
+#searchUi .pagefind-ui__result-inner > :first-child { border-radius: var(--sl-search-corners) var(--sl-search-corners) 0 0; }
+#searchUi .pagefind-ui__result-inner > :last-child { border-radius: 0 0 var(--sl-search-corners) var(--sl-search-corners); }
+#searchUi .pagefind-ui__result-inner > .pagefind-ui__result-title { padding: var(--sl-search-result-pad-block) var(--sl-search-result-pad-inline-end); padding-inline-start: var(--sl-search-result-pad-inline-start); }
+#searchUi .pagefind-ui__result-inner > .pagefind-ui__result-title::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: var(--sl-search-page-icon-inline-start); width: var(--sl-search-page-icon-size); background: var(--sl-color-gray-3); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='currentColor' viewBox='0 0 24 24'%3E%3Cpath d='M9 10h1a1 1 0 1 0 0-2H9a1 1 0 0 0 0 2Zm0 2a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2H9Zm11-3V8l-6-6a1 1 0 0 0-1 0H7a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V9Zm-6-4 3 3h-2a1 1 0 0 1-1-1V5Zm4 14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5v3a3 3 0 0 0 3 3h3v9Zm-3-3H9a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2Z'/%3E%3C/svg%3E") center no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='currentColor' viewBox='0 0 24 24'%3E%3Cpath d='M9 10h1a1 1 0 1 0 0-2H9a1 1 0 0 0 0 2Zm0 2a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2H9Zm11-3V8l-6-6a1 1 0 0 0-1 0H7a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V9Zm-6-4 3 3h-2a1 1 0 0 1-1-1V5Zm4 14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5v3a3 3 0 0 0 3 3h3v9Zm-3-3H9a1 1 0 0 0 0 2h6a1 1 0 0 0 0-2Z'/%3E%3C/svg%3E") center no-repeat; }
+#searchUi .pagefind-ui__result-inner { align-items: stretch; gap: 1px; }
+#searchUi .pagefind-ui__result-link { position: unset; --pagefind-ui-text: var(--sl-color-white); font-weight: 600; }
+#searchUi .pagefind-ui__result-link:hover { text-decoration: none; }
+#searchUi .pagefind-ui__result-nested .pagefind-ui__result-link::before { content: unset; }
+#searchUi .pagefind-ui__result-nested::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: var(--sl-search-tree-diagram-inline-start); width: var(--sl-search-tree-diagram-size); background: var(--sl-color-gray-4); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-linecap='round' viewBox='0 0 16 1000' preserveAspectRatio='xMinYMin slice'%3E%3Cpath d='M8 0v1000m6-988H8'/%3E%3C/svg%3E") 0% 0% / 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-linecap='round' viewBox='0 0 16 1000' preserveAspectRatio='xMinYMin slice'%3E%3Cpath d='M8 0v1000m6-988H8'/%3E%3C/svg%3E") 0% 0% / 100% no-repeat; }
+#searchUi .pagefind-ui__result-nested:last-of-type::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 16 16'%3E%3Cpath d='M8 0v12m6 0H8'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 16 16'%3E%3Cpath d='M8 0v12m6 0H8'/%3E%3C/svg%3E"); }
+#searchUi .pagefind-ui__result-link::after { content: ""; position: absolute; inset: 0; }
+#searchUi .pagefind-ui__result-excerpt { font-size: calc(1rem * var(--pagefind-ui-scale)); overflow-wrap: anywhere; }
+#searchUi mark { color: var(--sl-color-gray-2); background-color: transparent; font-weight: 600; }
+#searchUi .pagefind-ui__result-tags { background-color: var(--sl-color-black); margin-top: 0; padding: var(--sl-search-result-nested-pad-block) var(--sl-search-result-pad-inline-end); }
 
-@media (max-width: 760px) {
+@media (max-width: 50rem) {
   .nav { display: none; }
-  .nav.open { display: flex; position: absolute; top: 3.75rem; left: 0; right: 0; flex-direction: column; padding: 0.5rem max(16px, env(safe-area-inset-left, 0px)) 1rem; background: var(--surface); border-bottom: 1px solid var(--outline-variant); }
   .burger { display: inline-grid; }
   .stars .stars-label { display: none; }
   .topbar .wrap { gap: 0.375rem; }
@@ -470,7 +554,7 @@ html:not([lang="de"]) .langbtn [data-l="en"], html[lang="de"] .langbtn [data-l="
 .w-head { display: flex; align-items: center; gap: 0.375rem; flex: none; min-width: 0; font-size: 0.75rem; font-weight: 700; color: color-mix(in srgb, var(--accent) var(--head-mix), var(--on-surface)); white-space: nowrap; }
 .widget[data-bg="fill"] .w-head { color: rgb(0 0 0 / 0.68); }
 .w-head .ico { width: 0.9375rem; height: 0.9375rem; }
-.w-head .meta { margin-left: auto; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.w-head .meta { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
 .w-title { font-size: clamp(1rem, 7.5cqmin, 1.5rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; }
 .w-text { font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
 .big { font-size: clamp(1.75rem, 30cqmin, 3.75rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -771,6 +855,109 @@ html:not([lang="de"]) .langbtn [data-l="en"], html[lang="de"] .langbtn [data-l="
 .mcursor.grab { scale: 0.85; }
 @container w (max-height: 14rem) { .mini { display: none; } }
 
+/* issue view widget: the issue page as widgets, in the dashboard widget's look.
+   Two columns like the real page: the content on the left, the sidebar on the right. */
+.widget.ivw { --on-surface: var(--ink); --hi: rgb(0 0 0 / 0.62); }
+.iv-demo { position: relative; flex: 1; display: flex; min-width: 0; min-height: 0; }
+.iv-page { position: relative; flex: 1; display: flex; flex-direction: column; gap: 0.4375rem; min-width: 0; }
+.iv-bar { flex: none; display: flex; align-items: center; gap: 0.5rem; min-width: 0; height: 1.5rem; }
+.iv-key { flex: none; font: 600 0.625rem var(--font-mono); color: var(--muted); }
+.iv-title { flex: 1; min-width: 0; font-size: 0.8125rem; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.iv-edit { flex: none; display: flex; gap: 0.375rem; }
+.iv-btn { flex: none; display: inline-flex; align-items: center; gap: 0.25rem; height: 1.5rem; padding: 0 0.625rem; border-radius: 0.5rem; background: rgb(255 255 255 / 0.3); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35); font-size: 0.6875rem; font-weight: 700; white-space: nowrap; transition: transform 0.12s, background 0.2s; }
+.iv-btn b { font-weight: 800; }
+.iv-btn.pri { background: var(--ink); color: var(--accent); box-shadow: none; }
+.iv-btn.press { transform: scale(0.92); }
+.iv-demo:not(.editing) .iv-edit, .iv-demo.editing .iv-cust { display: none; }
+.iv-grid { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 0.4375rem; }
+/* the line between content and sidebar, as on the issue page */
+.iv-grid::before { content: ""; position: absolute; top: 0.25rem; bottom: 0.25rem; left: calc(66.667% - 1px); width: 2px; border-radius: 1px; background: rgb(0 0 0 / 0.1); }
+.iv-grid.mono::before { display: none; }
+.iw { position: relative; display: flex; flex-direction: column; gap: 0.3125rem; min-width: 0; min-height: 0; padding: 0.4375rem 0.625rem; border-radius: 0.75rem; background: rgb(255 255 255 / 0.3); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35); font-size: 0.6875rem; overflow: hidden; opacity: 0; transform: scale(0.95); transition: opacity 0.4s, transform 0.5s cubic-bezier(.2,.8,.3,1.2), box-shadow 0.2s, background 0.2s; container: iw / size; }
+.iw[hidden] { display: none; }
+.iv-demo.in .iw { opacity: 1; transform: none; }
+.iv-demo.in .iw:nth-child(2) { transition-delay: 0.07s; } .iv-demo.in .iw:nth-child(3) { transition-delay: 0.14s; } .iv-demo.in .iw:nth-child(4) { transition-delay: 0.21s; }
+.iv-demo.ready .iw { transition-delay: 0s; }
+.iv-demo.editing .iw { box-shadow: inset 0 0 0 1.5px rgb(0 0 0 / 0.18); }
+.iv-demo.editing .iw::after { content: ""; position: absolute; right: 0.3125rem; bottom: 0.3125rem; width: 0.4375rem; height: 0.4375rem; border-right: 2px solid var(--hi); border-bottom: 2px solid var(--hi); border-bottom-right-radius: 2px; opacity: 0.7; }
+.iw.lift { z-index: 3; background: rgb(255 255 255 / 0.45); box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.5) !important; }
+.iw-h { flex: none; display: flex; align-items: center; gap: 0.375rem; min-width: 0; font-size: 0.625rem; font-weight: 700; color: rgb(0 0 0 / 0.6); white-space: nowrap; }
+.iw-h em { margin-left: auto; font-style: normal; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.iw-h em b { color: var(--ink); }
+.iw-lines { display: grid; gap: 0.3125rem; }
+.iw-lines i { width: var(--w); height: 0.375rem; border-radius: var(--pill); background: var(--track); }
+.iw-lines i.x, .iw-subs, .iw-check { display: none; }
+@container iw (min-height: 6.5rem) { .iw-lines i.x { display: block; } .iw-check { display: grid; } }
+@container iw (min-height: 5rem) { .iw-subs { display: grid; } }
+.iw-subs { list-style: none; margin: 0.125rem 0 0; padding: 0; gap: 0.25rem; }
+.iw-subs li { display: flex; align-items: center; gap: 0.375rem; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.iw-subs i { flex: none; width: 0.625rem; height: 0.625rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(0 0 0 / 0.4); transition: background 0.3s, box-shadow 0.3s; }
+.iw-subs li.on { color: var(--muted); }
+.iw-subs li.on i { background: var(--hi); box-shadow: none; }
+.iw-check { list-style: none; margin: auto 0 0; padding: 0; gap: 0.25rem; }
+.iw-check li { display: flex; align-items: center; gap: 0.375rem; min-width: 0; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.iw-check i { flex: none; width: 0.6875rem; height: 0.6875rem; border-radius: 0.1875rem; box-shadow: inset 0 0 0 1.5px rgb(0 0 0 / 0.4); transition: background 0.25s, box-shadow 0.25s; }
+.iw-check li.on { text-decoration: line-through; }
+.iw-check li.on i { background: var(--hi); box-shadow: none; }
+/* properties: a sidebar list; spread across when the tile is wide */
+.iw-prop { justify-content: center; }
+.iw-pl { display: grid; gap: 0.1875rem; min-width: 0; }
+.iw-pl > div { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-width: 0; }
+.iw-pl > div:nth-child(4) { display: none; }
+.iw-prop span { flex: none; font-size: 0.625rem; font-weight: 700; color: var(--muted); }
+.iw-prop b { display: flex; align-items: center; gap: 0.3125rem; min-width: 0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.iw-prop b.flash { animation: ivFlash 0.9s; }
+@container iw (min-height: 6rem) { .iw-pl > div:nth-child(4) { display: flex; } .iw-pl { gap: 0.375rem; } }
+@container iw (min-width: 17rem) and (max-height: 4.5rem) {
+  .iw-pl { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.25rem 0.5rem; }
+  .iw-pl > div, .iw-pl > div:nth-child(4) { display: grid; gap: 0.125rem; justify-content: stretch; }
+  .iw-prop span { font-size: 0.5625rem; }
+}
+@keyframes ivFlash { 30% { transform: scale(1.06); } }
+.iv-st { flex: none; width: 0.625rem; height: 0.625rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(0 0 0 / 0.45); }
+.iv-st.prog { box-shadow: inset 0 0 0 1.5px var(--hi); background: conic-gradient(var(--hi) 0 50%, transparent 0); }
+.iv-av { flex: none; display: grid; place-items: center; width: 1rem; height: 1rem; border-radius: 50%; font-size: 0.4375rem; font-weight: 800; font-style: normal; color: var(--ink); box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.5); }
+.iv-pu { flex: none; display: grid; place-items: center; width: 0.75rem; height: 0.75rem; border-radius: 0.1875rem; background: #e5484d; color: white; font-size: 0.5rem; font-weight: 900; font-style: normal; }
+.iv-bug { flex: none; width: 0.625rem; height: 0.625rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #c8323a; background: radial-gradient(#c8323a 0 28%, transparent 32%); }
+.iw-ring { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; }
+.iw-ring svg { height: 100%; max-height: 3.5rem; aspect-ratio: 1; transform: rotate(-90deg); }
+.iw-ring circle { fill: none; stroke-width: 4; }
+.iw-ring .trk { stroke: rgb(0 0 0 / 0.12); }
+.iw-ring .val { stroke: var(--hi); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 40; transition: stroke-dashoffset 1s cubic-bezier(.4,0,.2,1); }
+.iw-ring b { position: absolute; font-size: 0.75rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.iw-seg { display: flex; gap: 3px; height: 0.5rem; margin-top: auto; }
+.iw-seg i { flex: 1; border-radius: var(--pill); background: var(--track); transition: background 0.5s; }
+.iw-seg i.on { background: var(--hi); }
+.iw-feed { flex: 1; min-height: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.3125rem; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 1.25rem); mask-image: linear-gradient(transparent, #000 1.25rem); }
+.iw-feed li { flex: none; display: flex; align-items: flex-start; gap: 0.375rem; min-width: 0; animation: feedIn 0.5s cubic-bezier(.2,.8,.3,1.15) both; }
+.iw-feed li > span { min-width: 0; padding: 0.25rem 0.5rem; border-radius: 0.25rem 0.625rem 0.625rem; background: rgb(255 255 255 / 0.4); line-height: 1.35; }
+.iw-feed .dots { padding: 0.125rem 0; }
+.iw-feed .dots i { background: var(--hi); }
+/* A flat tile (one short row): title and content side by side. */
+.iw-row { display: flex; flex-direction: column; gap: 0.3125rem; flex: 1; min-height: 0; min-width: 0; }
+@container iw (max-height: 3.75rem) {
+  .iw-row { flex-direction: row; align-items: center; gap: 0.75rem; }
+  .iw-row > .iw-h { flex: none; }
+  .iw-row > :not(.iw-h) { flex: 1; min-width: 0; margin: 0; }
+  .iw-row .iw-lines i:nth-child(n+3) { display: none; }
+  .iw-row .iw-feed { -webkit-mask-image: none; mask-image: none; flex-direction: row; }
+  .iw-row .iw-feed li:not(:last-child) { display: none; }
+  .iw-row .iw-feed li > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .iw-row .iw-ring { position: absolute; right: 0.5rem; top: 50%; translate: 0 -50%; width: 2.25rem; height: 2.25rem; }
+  .iw-row .iw-ring svg { height: 2.25rem; }
+  .iw-row .iw-ring b { font-size: 0.5625rem; }
+}
+.iv-gal { position: absolute; z-index: 4; top: 2.125rem; right: 0; display: grid; gap: 0.125rem; width: 11rem; padding: 0.375rem; border-radius: 0.75rem; background: color-mix(in srgb, var(--accent) 22%, white); color: var(--ink); box-shadow: 0 1rem 2rem -0.5rem rgb(0 0 0 / 0.4); opacity: 0; transform: translateY(-4px) scale(0.97); transform-origin: top right; pointer-events: none; transition: opacity 0.2s, transform 0.25s cubic-bezier(.2,.8,.3,1.2); }
+.iv-gal.on { opacity: 1; transform: none; }
+.iv-gal .g { padding: 0.25rem 0.375rem; font-size: 0.5625rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.iv-gal .gi { display: flex; align-items: center; gap: 0.4375rem; padding: 0.3125rem 0.375rem; border-radius: 0.5rem; font-size: 0.6875rem; font-weight: 600; transition: background 0.15s; }
+.iv-gal .gi .ico { width: 0.875rem; height: 0.875rem; color: var(--hi); }
+.iv-gal .gi.hot { background: rgb(0 0 0 / 0.08); }
+.iv-ghost { position: absolute; z-index: 2; left: 0; top: 0; border: 1.5px dashed rgb(0 0 0 / 0.4); border-radius: 0.75rem; background: rgb(255 255 255 / 0.18); opacity: 0; pointer-events: none; transition: left 0.75s cubic-bezier(.4,0,.2,1), top 0.75s cubic-bezier(.4,0,.2,1), width 0.75s cubic-bezier(.4,0,.2,1), height 0.75s cubic-bezier(.4,0,.2,1), opacity 0.2s; }
+.iv-ghost.on { opacity: 1; }
+.iv-demo .mcursor { z-index: 6; }
+@container w (max-width: 30rem) { .iv-key { display: none; } .iv-btn { padding: 0 0.5rem; } .iv-gal { width: 9.5rem; } }
+
 /* sso widget: passkey + marquee of provider logos */
 .sso-body { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
 .passkey { flex: none; display: inline-flex; align-items: center; gap: 0.375rem; height: 2.25rem; padding: 0 0.75rem 0 0.625rem; border-radius: 0.75rem; background: var(--accent); color: var(--ink); font-size: 0.75rem; font-weight: 800; box-shadow: 0 0.25rem 0.75rem color-mix(in srgb, var(--accent) 35%, transparent); }
@@ -783,7 +970,9 @@ html:not([lang="de"]) .langbtn [data-l="en"], html[lang="de"] .langbtn [data-l="
 .lt svg { width: 1.25rem; height: 1.25rem; }
 .lt.oidc { width: auto; padding: 0 0.625rem; font-size: 0.6875rem; font-weight: 800; color: #1b2327; white-space: nowrap; }
 @keyframes marquee { to { transform: translateX(-50%); } }
-.sso .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sso .sub { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+/* too low for two lines: the providers sentence goes, the logos say it anyway */
+@container w (max-height: 6.25rem) { .sso .sub span { display: none; } }
 @container w (max-width: 17rem) { .passkey span { display: none; } .passkey { padding: 0 0.5rem; } }
 
 /* inbox widget: notifications arrive one by one */
@@ -909,6 +1098,9 @@ html:not([lang="de"]) .langbtn [data-l="en"], html[lang="de"] .langbtn [data-l="
 .slide { flex: 0 0 88%; scroll-snap-align: start; margin: 0; display: grid; gap: 0; border-radius: var(--radius-widget); background: var(--surface-container-low); box-shadow: var(--widget-shadow); overflow: hidden; transition: opacity 0.3s; }
 .slide:not(.on) { opacity: 0.55; }
 .slide .shot { aspect-ratio: 16 / 8; border: 0; border-radius: 0; border-bottom: 1px solid var(--outline-variant); }
+/* On a low screen the picture gives way, so the caption below it stays in view. */
+.slide .shot.media { max-height: max(16rem, calc(100svh - 20rem)); }
+.slide p { font-size: 0.9375rem; line-height: 1.5; }
 .slide figcaption { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem 2rem; padding: 1.25rem 1.5rem 1.5rem; }
 .slide h3 { font-size: 1.5rem; letter-spacing: -0.025em; font-weight: 800; }
 .slide .tag { display: inline-flex; align-items: center; gap: 0.375rem; margin-bottom: 0.375rem; font: 500 0.6875rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary); }
@@ -1023,6 +1215,7 @@ footer .about { display: grid; gap: 0.75rem; align-content: start; color: var(--
   .cells > .widget.S { min-height: 7.75rem; }
   .cells > .widget:hover { transform: none; }
   .mini { flex: none; height: 11.5rem; }
+  .iv-demo { flex: none; height: 24rem; }
   .rte .rt { flex: none; height: 7.75rem; min-height: 0; }
   .clist { flex: none; }
   .clist li:nth-child(n+5) { display: none; }
@@ -1062,7 +1255,9 @@ footer .about { display: grid; gap: 0.75rem; align-content: start; color: var(--
     <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.53 2.3a.53.53 0 0 1 .95 0l2.31 4.68a2.12 2.12 0 0 0 1.6 1.16l5.16.76a.53.53 0 0 1 .3.9l-3.74 3.64a2.12 2.12 0 0 0-.61 1.88l.88 5.14a.53.53 0 0 1-.77.56l-4.62-2.43a2.12 2.12 0 0 0-1.97 0L6.4 21.01a.53.53 0 0 1-.77-.56l.88-5.13a2.12 2.12 0 0 0-.61-1.88L2.16 9.8a.53.53 0 0 1 .3-.9l5.16-.76a2.12 2.12 0 0 0 1.6-1.16z"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
     <symbol id="logo" viewBox="0 0 260 260"><path d="M89.275,234.403c-3.455,-5.023 -1.544,-26.787 0.86,-32.065c4.163,-9.139 9.822,-12.708 26.776,-21.983c14.023,-7.671 2.165,7.913 7.858,22.866c2.386,0.285 4.351,0.52 30.035,0.331c35.836,-0.264 37.44,-37.319 20.066,-50.167c-3.905,-2.888 -0.685,-3.511 3.365,-5.997c10.824,-6.642 18.758,-16.674 22.301,-13.231c31.444,30.546 16.648,93.009 -34.543,100.16c-5.158,0.721 -73.978,0.771 -76.719,0.085Z" fill="#0f95a2"/><path d="M42.638,224.391c-0.82,-77.401 45.694,-72.656 113.446,-115.008c36.944,-23.094 14.442,-76.725 22.655,-78.687c6.135,-1.465 20.04,19.36 21.384,21.372c31.73,64.523 -38.815,92.588 -64.185,105.934c-53.05,27.908 -58.835,29.773 -59.331,69.552c-0.133,10.684 -4.988,7.28 -15.643,7.267c-9.946,-0.013 -17.601,0.658 -18.116,-2.327c-0.163,-0.946 -0.206,-7.455 -0.21,-8.103Z" fill="#0f95a2"/><path d="M42.74,92.359c-0.069,-12.581 -0.092,-64.379 0.045,-65.335c0.455,-3.183 2.129,-2.524 53.173,-2.536c30.678,-0.007 30.889,-1.348 33.245,-0.113c2.345,1.229 0.922,2.459 -17.77,27.918c-4.993,6.801 -6.879,3.273 -31.371,3.7c-7.708,0.134 1.058,23.437 -6.564,28.081c-12.576,7.663 -26.155,13.23 -28.513,14.196c-0.468,0.192 -1.761,0.522 -2.246,-5.911Z" fill="#32bdc4"/><path d="M93.048,131.083c-0.376,0.22 -5.256,3.078 -5.419,-0.481c-0.016,-0.343 -0.049,-46.636 0.018,-49.385c0.134,-5.499 2.201,-4.711 22.91,-15.363c0.936,-0.482 11.078,-5.698 12.193,-4.96c1.062,0.703 0.902,6.834 0.969,17.083c-0.16,35.29 0.329,36.098 -2.526,37.877c-2.173,1.353 -2.321,1.017 -28.145,15.229Z" fill="#31bec5"/><path d="M50.037,160.949c-2.081,2.885 -2.171,2.647 -4.05,5.615c-0.162,0.256 -4.033,6.37 -3.756,0.478c1.951,-41.458 -2.229,-53.453 3.103,-56.675c2.188,-1.323 14.012,-8.469 28.43,-14.61c4.04,-1.721 2.926,11.407 2.921,20.477c-0.052,17.618 -0.012,17.548 -0.019,19.074c-0.036,8.247 -8.64,5.258 -26.63,25.642Z" fill="#fdc850"/><path d="M134.482,106.599c0.114,-64.631 -0.601,-65.835 3.072,-67.823c25.842,-13.985 26.95,-13.61 28.474,-11.676c0.326,0.414 0.02,1.129 0.346,1.543c-0.438,51.004 5.054,62.057 -29.143,79.382c-1.709,0.866 -1.6,-0.004 -2.75,-1.426Z" fill="#fdc94f"/><path d="M134.69,181.413c0.642,-9.013 0.352,-9.027 0.693,-9.729c0.897,-1.851 21.454,-12.17 22.618,-12.464c16.901,-4.272 25.152,31.203 1.55,33.058c-24.472,1.923 -24.838,-0.909 -24.873,-2.912c-0.046,-2.651 0.059,-5.302 0.012,-7.953Z" fill="#fdc74e"/></symbol>
@@ -1077,14 +1272,28 @@ footer .about { display: grid; gap: 0.75rem; align-content: start; color: var(--
       <a href="/docs/getting-started/intro/">Docs</a>
       <a href="#releases" data-route="releases">Changelog</a>
     </nav>
-    <div class="spacer"></div>
-    <button class="searchbtn" id="searchBtn" type="button" aria-label="Search the docs"><svg class="ico"><use href="#i-search"/></svg><span class="searchbtn-l">Search docs</span><kbd class="no-tr" id="searchKey">Ctrl K</kbd></button>
+    <div class="searchwrap"><button class="searchbtn" id="searchBtn" type="button" aria-label="Search" aria-keyshortcuts="Control+K"><svg class="ico"><use href="#i-search"/></svg><span class="searchbtn-l no-tr" id="searchLabel">Search</span><kbd class="no-tr" id="searchKey">Ctrl K</kbd></button></div>
     <button class="langbtn" id="langBtn" type="button" aria-label="Sprache wechseln / Switch language"><span data-l="en">EN</span><span data-l="de">DE</span></button>
     <button class="iconbtn" id="theme" type="button" aria-label="Toggle light and dark"><svg><use href="#i-sun"/></svg></button>
-    <a class="stars" href="https://github.com/Jafoson/Barynt" target="_blank" rel="noopener"><svg class="ico"><use href="#i-star"/></svg><span class="stars-label">Star on GitHub</span></a>
-    <button class="iconbtn burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    <a class="stars" href="https://github.com/barynt-dev/barynt-web" target="_blank" rel="noopener"><svg class="ico"><use href="#i-star"/></svg><span class="stars-label">Star on GitHub</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><svg class="open-menu"><use href="#i-menu"/></svg><svg class="close-menu"><use href="#i-x"/></svg></button>
   </div>
 </header>
+<!-- The menu on a phone: the site's sections, drawn like the docs' menu
+     (src/components/Sidebar.astro), which lists the docs' pages below them. -->
+<div class="mmenu" id="mmenu" hidden>
+  <nav class="mmenu-site" aria-label="Site">
+    <a href="#start" data-route="start">Product</a>
+    <a href="/docs/getting-started/intro/" data-route="docs">Docs</a>
+    <a href="#releases" data-route="releases">Changelog</a>
+    <a href="https://github.com/barynt-dev/barynt-web" target="_blank" rel="noopener"><svg class="ico"><use href="#i-star"/></svg>GitHub</a>
+  </nav>
+  <!-- Theme and language live here on a phone, not in the top bar. -->
+  <div class="mprefs">
+    <label class="mpick"><svg><use href="#i-sun"/></svg><select id="mTheme" aria-label="Theme"><option value="dark">Dark</option><option value="light">Light</option></select><svg class="chev"><use href="#i-chev"/></svg></label>
+    <label class="mpick no-tr"><svg><use href="#i-globe"/></svg><select id="mLang" aria-label="Language / Sprache"><option value="en">English</option><option value="de">Deutsch</option></select><svg class="chev"><use href="#i-chev"/></svg></label>
+  </div>
+</div>
 
 <!-- ═══════════════ START ═══════════════ -->
 <main id="view-start">
@@ -1094,7 +1303,7 @@ footer .about { display: grid; gap: 0.75rem; align-content: start; color: var(--
       <h1>Plan the work. <span class="ul">Own the server.</span></h1>
       <p class="lede">Barynt is an issue tracker in the spirit of Linear and Jira that runs on your own infrastructure. Boards, lists and dashboards, roles down to the project, SSO without an enterprise tier, and an MCP server your AI assistant can talk to.</p>
       <div class="hero-actions">
-        <div class="cmd"><span class="p">$</span><span class="t" id="heroCmd">curl -fsSL https://github.com/Jafoson/Barynt/releases/latest/download/install.sh | sh</span><button type="button" data-copy="heroCmd">Copy</button></div>
+        <div class="cmd"><span class="p">$</span><span class="t" id="heroCmd">curl -fsSL https://github.com/barynt-dev/barynt-web/releases/latest/download/install.sh | sh</span><button type="button" data-copy="heroCmd">Copy</button></div>
         <a class="btn quiet" href="/docs/getting-started/install/">Install guide <svg><use href="#i-arrow"/></svg></a>
       </div>
     </div>
@@ -1249,7 +1458,7 @@ claude mcp add --transport http \
             <div class="logos-track"><div class="logos-set"><span class="lt" title="GitHub"><svg viewBox="0 0 256 250" aria-hidden="true"><path fill="#161614" d="M128.001 0C57.317 0 0 57.307 0 128.001c0 56.554 36.676 104.535 87.535 121.46c6.397 1.185 8.746-2.777 8.746-6.158c0-3.052-.12-13.135-.174-23.83c-35.61 7.742-43.124-15.103-43.124-15.103c-5.823-14.795-14.213-18.73-14.213-18.73c-11.613-7.944.876-7.78.876-7.78c12.853.902 19.621 13.19 19.621 13.19c11.417 19.568 29.945 13.911 37.249 10.64c1.149-8.272 4.466-13.92 8.127-17.116c-28.431-3.236-58.318-14.212-58.318-63.258c0-13.975 5-25.394 13.188-34.358c-1.329-3.224-5.71-16.242 1.24-33.874c0 0 10.749-3.44 35.21 13.121c10.21-2.836 21.16-4.258 32.038-4.307c10.878.049 21.837 1.47 32.066 4.307c24.431-16.56 35.165-13.12 35.165-13.12c6.967 17.63 2.584 30.65 1.255 33.873c8.207 8.964 13.173 20.383 13.173 34.358c0 49.163-29.944 59.988-58.447 63.157c4.591 3.972 8.682 11.762 8.682 23.704c0 17.126-.148 30.91-.148 35.126c0 3.407 2.304 7.398 8.792 6.14C219.37 232.5 256 184.537 256 128.002C256 57.307 198.691 0 128.001 0m-80.06 182.34c-.282.636-1.283.827-2.194.39c-.929-.417-1.45-1.284-1.15-1.922c.276-.655 1.279-.838 2.205-.399c.93.418 1.46 1.293 1.139 1.931m6.296 5.618c-.61.566-1.804.303-2.614-.591c-.837-.892-.994-2.086-.375-2.66c.63-.566 1.787-.301 2.626.591c.838.903 1 2.088.363 2.66m4.32 7.188c-.785.545-2.067.034-2.86-1.104c-.784-1.138-.784-2.503.017-3.05c.795-.547 2.058-.055 2.861 1.075c.782 1.157.782 2.522-.019 3.08m7.304 8.325c-.701.774-2.196.566-3.29-.49c-1.119-1.032-1.43-2.496-.726-3.27c.71-.776 2.213-.558 3.315.49c1.11 1.03 1.45 2.505.701 3.27m9.442 2.81c-.31 1.003-1.75 1.459-3.199 1.033c-1.448-.439-2.395-1.613-2.103-2.626c.301-1.01 1.747-1.484 3.207-1.028c1.446.436 2.396 1.602 2.095 2.622m10.744 1.193c.036 1.055-1.193 1.93-2.715 1.95c-1.53.034-2.769-.82-2.786-1.86c0-1.065 1.202-1.932 2.733-1.958c1.522-.03 2.768.818 2.768 1.868m10.555-.405c.182 1.03-.875 2.088-2.387 2.37c-1.485.271-2.861-.365-3.05-1.386c-.184-1.056.893-2.114 2.376-2.387c1.514-.263 2.868.356 3.061 1.403"/></svg></span><span class="lt" title="Google"><svg viewBox="0 0 256 262" aria-hidden="true"><path fill="#4285F4" d="M255.878 133.451c0-10.734-.871-18.567-2.756-26.69H130.55v48.448h71.947c-1.45 12.04-9.283 30.172-26.69 42.356l-.244 1.622l38.755 30.023l2.685.268c24.659-22.774 38.875-56.282 38.875-96.027"/><path fill="#34A853" d="M130.55 261.1c35.248 0 64.839-11.605 86.453-31.622l-41.196-31.913c-11.024 7.688-25.82 13.055-45.257 13.055c-34.523 0-63.824-22.773-74.269-54.25l-1.531.13l-40.298 31.187l-.527 1.465C35.393 231.798 79.49 261.1 130.55 261.1"/><path fill="#FBBC05" d="M56.281 156.37c-2.756-8.123-4.351-16.827-4.351-25.82c0-8.994 1.595-17.697 4.206-25.82l-.073-1.73L15.26 71.312l-1.335.635C5.077 89.644 0 109.517 0 130.55s5.077 40.905 13.925 58.602z"/><path fill="#EB4335" d="M130.55 50.479c24.514 0 41.05 10.589 50.479 19.438l36.844-35.974C195.245 12.91 165.798 0 130.55 0C79.49 0 35.393 29.301 13.925 71.947l42.211 32.783c10.59-31.477 39.891-54.251 74.414-54.251"/></svg></span><span class="lt" title="Microsoft Entra ID"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#F1511B" d="M121.666 121.666H0V0h121.666z"/><path fill="#80CC28" d="M256 121.666H134.335V0H256z"/><path fill="#00ADEF" d="M121.663 256.002H0V134.336h121.663z"/><path fill="#FBBC09" d="M256 256.002H134.335V134.336H256z"/></svg></span><span class="lt" title="GitLab"><svg viewBox="0 0 256 236" aria-hidden="true"><path fill="#E24329" d="m128.075 236.075l47.104-144.97H80.97z"/><path fill="#FC6D26" d="M128.075 236.074L80.97 91.104H14.956z"/><path fill="#FCA326" d="M14.956 91.104L.642 135.16a9.75 9.75 0 0 0 3.542 10.903l123.891 90.012z"/><path fill="#E24329" d="M14.956 91.105H80.97L52.601 3.79c-1.46-4.493-7.816-4.492-9.275 0z"/><path fill="#FC6D26" d="m128.075 236.074l47.104-144.97h66.015z"/><path fill="#FCA326" d="m241.194 91.104l14.314 44.056a9.75 9.75 0 0 1-3.543 10.903l-123.89 90.012z"/><path fill="#E24329" d="M241.194 91.105h-66.015l28.37-87.315c1.46-4.493 7.816-4.492 9.275 0z"/></svg></span><span class="lt" title="Apple"><svg viewBox="0 0 256 315" aria-hidden="true"><path d="M213.803 167.03c.442 47.58 41.74 63.413 42.197 63.615c-.35 1.116-6.599 22.563-21.757 44.716c-13.104 19.153-26.705 38.235-48.13 38.63c-21.05.388-27.82-12.483-51.888-12.483c-24.061 0-31.582 12.088-51.51 12.871c-20.68.783-36.428-20.71-49.64-39.793c-27-39.033-47.633-110.3-19.928-158.406c13.763-23.89 38.36-39.017 65.056-39.405c20.307-.387 39.475 13.662 51.889 13.662c12.406 0 35.699-16.895 60.186-14.414c10.25.427 39.026 4.14 57.503 31.186c-1.49.923-34.335 20.044-33.978 59.822M174.24 50.199c10.98-13.29 18.369-31.79 16.353-50.199c-15.826.636-34.962 10.546-46.314 23.828c-10.173 11.763-19.082 30.589-16.678 48.633c17.64 1.365 35.66-8.964 46.64-22.262"/></svg></span><span class="lt" title="Okta"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="m140.844 1.778l-5.266 64.853a66 66 0 0 0-7.542-.427c-3.203 0-6.334.214-9.393.712l-2.99-31.432a1.72 1.72 0 0 1 1.709-1.848h5.337l-2.562-31.787C120.066.853 120.848 0 121.774 0h17.434c.996 0 1.779.853 1.636 1.849zm-43.976 3.2c-.285-.925-1.281-1.494-2.206-1.138L78.295 9.813c-.925.356-1.352 1.423-.925 2.276l13.307 29.013l-5.052 1.85c-.926.355-1.352 1.421-.926 2.275l13.592 28.515a61 61 0 0 1 15.868-6.044L96.94 4.978zM56.734 23.04l37.643 53.049c-4.768 3.129-9.108 6.827-12.809 11.093L59.011 64.996a1.72 1.72 0 0 1 .071-2.49l4.127-3.413L40.794 36.41c-.711-.711-.64-1.849.142-2.489l13.307-11.164c.783-.64 1.85-.498 2.42.284zM25.139 53.76c-.783-.569-1.921-.284-2.42.569l-8.68 15.075c-.499.854-.143 1.92.71 2.347L43.64 85.404l-2.704 4.623c-.498.853-.142 1.99.783 2.346l28.749 13.156a60.2 60.2 0 0 1 8.254-14.791zM3.862 94.72c.143-.996 1.139-1.564 2.064-1.351l62.976 16.427a62.3 62.3 0 0 0-2.704 16.782l-31.524-2.56a1.642 1.642 0 0 1-1.494-1.991l.925-5.263l-31.808-2.986c-.996-.071-1.637-.996-1.495-1.991l2.99-17.138zm-2.348 42.524c-.996.072-1.637.996-1.494 1.992l3.06 17.137c.142.996 1.138 1.565 2.063 1.351l30.883-8.035l.925 5.262c.143.996 1.139 1.565 2.064 1.351l30.456-8.39c-1.779-5.263-2.917-10.88-3.202-16.64l-64.826 5.972zM11.62 182.33c-.498-.853-.143-1.92.711-2.347l58.778-27.875c2.206 5.262 5.195 10.169 8.753 14.577L54.1 185.031c-.783.569-1.921.356-2.42-.498l-2.704-4.693l-26.257 18.133c-.783.57-1.922.285-2.42-.569l-8.752-15.075zm71.23-12.231L37.094 216.39c-.712.711-.64 1.849.142 2.489l13.378 11.164c.783.64 1.85.498 2.42-.284l18.501-26.027l4.127 3.485c.783.64 1.922.498 2.49-.356l17.933-26.026c-4.839-2.987-9.322-6.614-13.165-10.738zm-9.037 74.31c-.925-.355-1.352-1.421-.925-2.275L100 182.97c4.98 2.56 10.389 4.48 16.01 5.547l-7.97 30.577c-.213.925-1.28 1.494-2.205 1.138l-5.052-1.849l-8.468 30.791c-.285.925-1.281 1.494-2.206 1.138l-16.367-5.973zm46.68-55.11l-5.265 64.853c-.071.996.711 1.849 1.637 1.849h17.434c.996 0 1.779-.853 1.636-1.849l-2.561-31.787h5.336a1.72 1.72 0 0 0 1.708-1.848l-2.988-31.432c-3.06.498-6.191.712-9.393.712c-2.562 0-5.053-.143-7.543-.498m62.763-175.574c.427-.924 0-1.92-.925-2.275l-16.366-5.973c-.926-.356-1.922.213-2.206 1.137l-8.468 30.791l-5.053-1.848c-.925-.356-1.921.213-2.206 1.137l-7.97 30.578c5.693 1.138 11.03 3.058 16.011 5.547zm35.722 25.814L173.222 85.83a62 62 0 0 0-13.165-10.738l17.933-26.026c.569-.783 1.707-.996 2.49-.356l4.127 3.485l18.502-26.027c.57-.782 1.708-.925 2.42-.285l13.377 11.165c.783.64.783 1.778.143 2.489zm24.764 36.409c.925-.427 1.21-1.494.711-2.347L235.7 58.524c-.498-.853-1.637-1.066-2.42-.568l-26.257 18.133l-2.704-4.622c-.499-.854-1.637-1.138-2.42-.498l-25.76 18.347c3.558 4.408 6.476 9.315 8.753 14.577l58.778-27.875zm9.25 23.609l2.99 17.137c.142.996-.499 1.85-1.495 1.991l-64.826 6.045c-.285-5.831-1.424-11.378-3.203-16.64l30.457-8.391c.925-.285 1.921.355 2.063 1.35l.925 5.263l30.884-8.035c.925-.214 1.92.355 2.063 1.35zm-2.917 62.933c.925.213 1.921-.356 2.064-1.351L255.126 144c.143-.996-.498-1.849-1.494-1.991l-31.808-2.987l.925-5.262c.142-.996-.498-1.849-1.495-1.991l-31.523-2.56a62.3 62.3 0 0 1-2.704 16.782l62.976 16.427zM233.28 201.6c-.498.853-1.636 1.067-2.419.569l-53.583-36.978a60.2 60.2 0 0 0 8.254-14.791l28.749 13.156c.925.426 1.28 1.493.783 2.346l-2.704 4.622l28.89 13.654c.854.426 1.21 1.493.712 2.346zm-71.657-21.831l37.643 53.049c.57.782 1.708.924 2.42.284l13.306-11.164c.783-.64.783-1.778.143-2.49l-22.415-22.684l4.127-3.413c.783-.64.783-1.778.07-2.489l-22.557-22.186c-3.771 4.266-8.04 8.035-12.808 11.093zm-.356 72.249c-.925.355-1.921-.214-2.206-1.138l-17.22-62.72a61 61 0 0 0 15.868-6.044l13.592 28.515c.426.925 0 1.991-.926 2.276l-5.052 1.849l13.307 29.013c.427.924 0 1.92-.925 2.275l-16.367 5.974z"/></svg></span><span class="lt" title="Auth0"><svg viewBox="0 0 256 285" aria-hidden="true"><path d="M220.412 0h-92.415l28.562 89.006h92.416l-74.77 53.077l28.57 89.511c48.128-35.06 63.854-88.12 46.208-142.588zM7.018 89.006h92.416L127.997 0H35.589zc-17.655 54.468-1.92 107.529 46.207 142.588l28.563-89.51zm46.208 142.588l74.77 52.97l74.77-52.97l-74.77-53.847z"/></svg></span><span class="lt" title="Discord"><svg viewBox="0 0 256 199" aria-hidden="true"><path fill="#5865F2" d="M216.856 16.597A208.5 208.5 0 0 0 164.042 0c-2.275 4.113-4.933 9.645-6.766 14.046q-29.538-4.442-58.533 0c-1.832-4.4-4.55-9.933-6.846-14.046a207.8 207.8 0 0 0-52.855 16.638C5.618 67.147-3.443 116.4 1.087 164.956c22.169 16.555 43.653 26.612 64.775 33.193A161 161 0 0 0 79.735 175.3a136.4 136.4 0 0 1-21.846-10.632a109 109 0 0 0 5.356-4.237c42.122 19.702 87.89 19.702 129.51 0a132 132 0 0 0 5.355 4.237a136 136 0 0 1-21.886 10.653c4.006 8.02 8.638 15.67 13.873 22.848c21.142-6.58 42.646-16.637 64.815-33.213c5.316-56.288-9.08-105.09-38.056-148.36M85.474 135.095c-12.645 0-23.015-11.805-23.015-26.18s10.149-26.2 23.015-26.2s23.236 11.804 23.015 26.2c.02 14.375-10.148 26.18-23.015 26.18m85.051 0c-12.645 0-23.014-11.805-23.014-26.18s10.148-26.2 23.014-26.2c12.867 0 23.236 11.804 23.015 26.2c0 14.375-10.148 26.18-23.015 26.18"/></svg></span><span class="lt" title="Slack"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#E01E5A" d="M53.841 161.32c0 14.832-11.987 26.82-26.819 26.82S.203 176.152.203 161.32c0-14.831 11.987-26.818 26.82-26.818H53.84zm13.41 0c0-14.831 11.987-26.818 26.819-26.818s26.819 11.987 26.819 26.819v67.047c0 14.832-11.987 26.82-26.82 26.82c-14.83 0-26.818-11.988-26.818-26.82z"/><path fill="#36C5F0" d="M94.07 53.638c-14.832 0-26.82-11.987-26.82-26.819S79.239 0 94.07 0s26.819 11.987 26.819 26.819v26.82zm0 13.613c14.832 0 26.819 11.987 26.819 26.819s-11.987 26.819-26.82 26.819H26.82C11.987 120.889 0 108.902 0 94.069c0-14.83 11.987-26.818 26.819-26.818z"/><path fill="#2EB67D" d="M201.55 94.07c0-14.832 11.987-26.82 26.818-26.82s26.82 11.988 26.82 26.82s-11.988 26.819-26.82 26.819H201.55zm-13.41 0c0 14.832-11.988 26.819-26.82 26.819c-14.831 0-26.818-11.987-26.818-26.82V26.82C134.502 11.987 146.489 0 161.32 0s26.819 11.987 26.819 26.819z"/><path fill="#ECB22E" d="M161.32 201.55c14.832 0 26.82 11.987 26.82 26.818s-11.988 26.82-26.82 26.82c-14.831 0-26.818-11.988-26.818-26.82V201.55zm0-13.41c-14.831 0-26.818-11.988-26.818-26.82c0-14.831 11.987-26.818 26.819-26.818h67.25c14.832 0 26.82 11.987 26.82 26.819s-11.988 26.819-26.82 26.819z"/></svg></span><span class="lt oidc" title="Keycloak, authentik, ZITADEL and any OIDC provider">+ OIDC</span></div><div class="logos-set" aria-hidden="true"><span class="lt" title="GitHub"><svg viewBox="0 0 256 250" aria-hidden="true"><path fill="#161614" d="M128.001 0C57.317 0 0 57.307 0 128.001c0 56.554 36.676 104.535 87.535 121.46c6.397 1.185 8.746-2.777 8.746-6.158c0-3.052-.12-13.135-.174-23.83c-35.61 7.742-43.124-15.103-43.124-15.103c-5.823-14.795-14.213-18.73-14.213-18.73c-11.613-7.944.876-7.78.876-7.78c12.853.902 19.621 13.19 19.621 13.19c11.417 19.568 29.945 13.911 37.249 10.64c1.149-8.272 4.466-13.92 8.127-17.116c-28.431-3.236-58.318-14.212-58.318-63.258c0-13.975 5-25.394 13.188-34.358c-1.329-3.224-5.71-16.242 1.24-33.874c0 0 10.749-3.44 35.21 13.121c10.21-2.836 21.16-4.258 32.038-4.307c10.878.049 21.837 1.47 32.066 4.307c24.431-16.56 35.165-13.12 35.165-13.12c6.967 17.63 2.584 30.65 1.255 33.873c8.207 8.964 13.173 20.383 13.173 34.358c0 49.163-29.944 59.988-58.447 63.157c4.591 3.972 8.682 11.762 8.682 23.704c0 17.126-.148 30.91-.148 35.126c0 3.407 2.304 7.398 8.792 6.14C219.37 232.5 256 184.537 256 128.002C256 57.307 198.691 0 128.001 0m-80.06 182.34c-.282.636-1.283.827-2.194.39c-.929-.417-1.45-1.284-1.15-1.922c.276-.655 1.279-.838 2.205-.399c.93.418 1.46 1.293 1.139 1.931m6.296 5.618c-.61.566-1.804.303-2.614-.591c-.837-.892-.994-2.086-.375-2.66c.63-.566 1.787-.301 2.626.591c.838.903 1 2.088.363 2.66m4.32 7.188c-.785.545-2.067.034-2.86-1.104c-.784-1.138-.784-2.503.017-3.05c.795-.547 2.058-.055 2.861 1.075c.782 1.157.782 2.522-.019 3.08m7.304 8.325c-.701.774-2.196.566-3.29-.49c-1.119-1.032-1.43-2.496-.726-3.27c.71-.776 2.213-.558 3.315.49c1.11 1.03 1.45 2.505.701 3.27m9.442 2.81c-.31 1.003-1.75 1.459-3.199 1.033c-1.448-.439-2.395-1.613-2.103-2.626c.301-1.01 1.747-1.484 3.207-1.028c1.446.436 2.396 1.602 2.095 2.622m10.744 1.193c.036 1.055-1.193 1.93-2.715 1.95c-1.53.034-2.769-.82-2.786-1.86c0-1.065 1.202-1.932 2.733-1.958c1.522-.03 2.768.818 2.768 1.868m10.555-.405c.182 1.03-.875 2.088-2.387 2.37c-1.485.271-2.861-.365-3.05-1.386c-.184-1.056.893-2.114 2.376-2.387c1.514-.263 2.868.356 3.061 1.403"/></svg></span><span class="lt" title="Google"><svg viewBox="0 0 256 262" aria-hidden="true"><path fill="#4285F4" d="M255.878 133.451c0-10.734-.871-18.567-2.756-26.69H130.55v48.448h71.947c-1.45 12.04-9.283 30.172-26.69 42.356l-.244 1.622l38.755 30.023l2.685.268c24.659-22.774 38.875-56.282 38.875-96.027"/><path fill="#34A853" d="M130.55 261.1c35.248 0 64.839-11.605 86.453-31.622l-41.196-31.913c-11.024 7.688-25.82 13.055-45.257 13.055c-34.523 0-63.824-22.773-74.269-54.25l-1.531.13l-40.298 31.187l-.527 1.465C35.393 231.798 79.49 261.1 130.55 261.1"/><path fill="#FBBC05" d="M56.281 156.37c-2.756-8.123-4.351-16.827-4.351-25.82c0-8.994 1.595-17.697 4.206-25.82l-.073-1.73L15.26 71.312l-1.335.635C5.077 89.644 0 109.517 0 130.55s5.077 40.905 13.925 58.602z"/><path fill="#EB4335" d="M130.55 50.479c24.514 0 41.05 10.589 50.479 19.438l36.844-35.974C195.245 12.91 165.798 0 130.55 0C79.49 0 35.393 29.301 13.925 71.947l42.211 32.783c10.59-31.477 39.891-54.251 74.414-54.251"/></svg></span><span class="lt" title="Microsoft Entra ID"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#F1511B" d="M121.666 121.666H0V0h121.666z"/><path fill="#80CC28" d="M256 121.666H134.335V0H256z"/><path fill="#00ADEF" d="M121.663 256.002H0V134.336h121.663z"/><path fill="#FBBC09" d="M256 256.002H134.335V134.336H256z"/></svg></span><span class="lt" title="GitLab"><svg viewBox="0 0 256 236" aria-hidden="true"><path fill="#E24329" d="m128.075 236.075l47.104-144.97H80.97z"/><path fill="#FC6D26" d="M128.075 236.074L80.97 91.104H14.956z"/><path fill="#FCA326" d="M14.956 91.104L.642 135.16a9.75 9.75 0 0 0 3.542 10.903l123.891 90.012z"/><path fill="#E24329" d="M14.956 91.105H80.97L52.601 3.79c-1.46-4.493-7.816-4.492-9.275 0z"/><path fill="#FC6D26" d="m128.075 236.074l47.104-144.97h66.015z"/><path fill="#FCA326" d="m241.194 91.104l14.314 44.056a9.75 9.75 0 0 1-3.543 10.903l-123.89 90.012z"/><path fill="#E24329" d="M241.194 91.105h-66.015l28.37-87.315c1.46-4.493 7.816-4.492 9.275 0z"/></svg></span><span class="lt" title="Apple"><svg viewBox="0 0 256 315" aria-hidden="true"><path d="M213.803 167.03c.442 47.58 41.74 63.413 42.197 63.615c-.35 1.116-6.599 22.563-21.757 44.716c-13.104 19.153-26.705 38.235-48.13 38.63c-21.05.388-27.82-12.483-51.888-12.483c-24.061 0-31.582 12.088-51.51 12.871c-20.68.783-36.428-20.71-49.64-39.793c-27-39.033-47.633-110.3-19.928-158.406c13.763-23.89 38.36-39.017 65.056-39.405c20.307-.387 39.475 13.662 51.889 13.662c12.406 0 35.699-16.895 60.186-14.414c10.25.427 39.026 4.14 57.503 31.186c-1.49.923-34.335 20.044-33.978 59.822M174.24 50.199c10.98-13.29 18.369-31.79 16.353-50.199c-15.826.636-34.962 10.546-46.314 23.828c-10.173 11.763-19.082 30.589-16.678 48.633c17.64 1.365 35.66-8.964 46.64-22.262"/></svg></span><span class="lt" title="Okta"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="m140.844 1.778l-5.266 64.853a66 66 0 0 0-7.542-.427c-3.203 0-6.334.214-9.393.712l-2.99-31.432a1.72 1.72 0 0 1 1.709-1.848h5.337l-2.562-31.787C120.066.853 120.848 0 121.774 0h17.434c.996 0 1.779.853 1.636 1.849zm-43.976 3.2c-.285-.925-1.281-1.494-2.206-1.138L78.295 9.813c-.925.356-1.352 1.423-.925 2.276l13.307 29.013l-5.052 1.85c-.926.355-1.352 1.421-.926 2.275l13.592 28.515a61 61 0 0 1 15.868-6.044L96.94 4.978zM56.734 23.04l37.643 53.049c-4.768 3.129-9.108 6.827-12.809 11.093L59.011 64.996a1.72 1.72 0 0 1 .071-2.49l4.127-3.413L40.794 36.41c-.711-.711-.64-1.849.142-2.489l13.307-11.164c.783-.64 1.85-.498 2.42.284zM25.139 53.76c-.783-.569-1.921-.284-2.42.569l-8.68 15.075c-.499.854-.143 1.92.71 2.347L43.64 85.404l-2.704 4.623c-.498.853-.142 1.99.783 2.346l28.749 13.156a60.2 60.2 0 0 1 8.254-14.791zM3.862 94.72c.143-.996 1.139-1.564 2.064-1.351l62.976 16.427a62.3 62.3 0 0 0-2.704 16.782l-31.524-2.56a1.642 1.642 0 0 1-1.494-1.991l.925-5.263l-31.808-2.986c-.996-.071-1.637-.996-1.495-1.991l2.99-17.138zm-2.348 42.524c-.996.072-1.637.996-1.494 1.992l3.06 17.137c.142.996 1.138 1.565 2.063 1.351l30.883-8.035l.925 5.262c.143.996 1.139 1.565 2.064 1.351l30.456-8.39c-1.779-5.263-2.917-10.88-3.202-16.64l-64.826 5.972zM11.62 182.33c-.498-.853-.143-1.92.711-2.347l58.778-27.875c2.206 5.262 5.195 10.169 8.753 14.577L54.1 185.031c-.783.569-1.921.356-2.42-.498l-2.704-4.693l-26.257 18.133c-.783.57-1.922.285-2.42-.569l-8.752-15.075zm71.23-12.231L37.094 216.39c-.712.711-.64 1.849.142 2.489l13.378 11.164c.783.64 1.85.498 2.42-.284l18.501-26.027l4.127 3.485c.783.64 1.922.498 2.49-.356l17.933-26.026c-4.839-2.987-9.322-6.614-13.165-10.738zm-9.037 74.31c-.925-.355-1.352-1.421-.925-2.275L100 182.97c4.98 2.56 10.389 4.48 16.01 5.547l-7.97 30.577c-.213.925-1.28 1.494-2.205 1.138l-5.052-1.849l-8.468 30.791c-.285.925-1.281 1.494-2.206 1.138l-16.367-5.973zm46.68-55.11l-5.265 64.853c-.071.996.711 1.849 1.637 1.849h17.434c.996 0 1.779-.853 1.636-1.849l-2.561-31.787h5.336a1.72 1.72 0 0 0 1.708-1.848l-2.988-31.432c-3.06.498-6.191.712-9.393.712c-2.562 0-5.053-.143-7.543-.498m62.763-175.574c.427-.924 0-1.92-.925-2.275l-16.366-5.973c-.926-.356-1.922.213-2.206 1.137l-8.468 30.791l-5.053-1.848c-.925-.356-1.921.213-2.206 1.137l-7.97 30.578c5.693 1.138 11.03 3.058 16.011 5.547zm35.722 25.814L173.222 85.83a62 62 0 0 0-13.165-10.738l17.933-26.026c.569-.783 1.707-.996 2.49-.356l4.127 3.485l18.502-26.027c.57-.782 1.708-.925 2.42-.285l13.377 11.165c.783.64.783 1.778.143 2.489zm24.764 36.409c.925-.427 1.21-1.494.711-2.347L235.7 58.524c-.498-.853-1.637-1.066-2.42-.568l-26.257 18.133l-2.704-4.622c-.499-.854-1.637-1.138-2.42-.498l-25.76 18.347c3.558 4.408 6.476 9.315 8.753 14.577l58.778-27.875zm9.25 23.609l2.99 17.137c.142.996-.499 1.85-1.495 1.991l-64.826 6.045c-.285-5.831-1.424-11.378-3.203-16.64l30.457-8.391c.925-.285 1.921.355 2.063 1.35l.925 5.263l30.884-8.035c.925-.214 1.92.355 2.063 1.35zm-2.917 62.933c.925.213 1.921-.356 2.064-1.351L255.126 144c.143-.996-.498-1.849-1.494-1.991l-31.808-2.987l.925-5.262c.142-.996-.498-1.849-1.495-1.991l-31.523-2.56a62.3 62.3 0 0 1-2.704 16.782l62.976 16.427zM233.28 201.6c-.498.853-1.636 1.067-2.419.569l-53.583-36.978a60.2 60.2 0 0 0 8.254-14.791l28.749 13.156c.925.426 1.28 1.493.783 2.346l-2.704 4.622l28.89 13.654c.854.426 1.21 1.493.712 2.346zm-71.657-21.831l37.643 53.049c.57.782 1.708.924 2.42.284l13.306-11.164c.783-.64.783-1.778.143-2.49l-22.415-22.684l4.127-3.413c.783-.64.783-1.778.07-2.489l-22.557-22.186c-3.771 4.266-8.04 8.035-12.808 11.093zm-.356 72.249c-.925.355-1.921-.214-2.206-1.138l-17.22-62.72a61 61 0 0 0 15.868-6.044l13.592 28.515c.426.925 0 1.991-.926 2.276l-5.052 1.849l13.307 29.013c.427.924 0 1.92-.925 2.275l-16.367 5.974z"/></svg></span><span class="lt" title="Auth0"><svg viewBox="0 0 256 285" aria-hidden="true"><path d="M220.412 0h-92.415l28.562 89.006h92.416l-74.77 53.077l28.57 89.511c48.128-35.06 63.854-88.12 46.208-142.588zM7.018 89.006h92.416L127.997 0H35.589zc-17.655 54.468-1.92 107.529 46.207 142.588l28.563-89.51zm46.208 142.588l74.77 52.97l74.77-52.97l-74.77-53.847z"/></svg></span><span class="lt" title="Discord"><svg viewBox="0 0 256 199" aria-hidden="true"><path fill="#5865F2" d="M216.856 16.597A208.5 208.5 0 0 0 164.042 0c-2.275 4.113-4.933 9.645-6.766 14.046q-29.538-4.442-58.533 0c-1.832-4.4-4.55-9.933-6.846-14.046a207.8 207.8 0 0 0-52.855 16.638C5.618 67.147-3.443 116.4 1.087 164.956c22.169 16.555 43.653 26.612 64.775 33.193A161 161 0 0 0 79.735 175.3a136.4 136.4 0 0 1-21.846-10.632a109 109 0 0 0 5.356-4.237c42.122 19.702 87.89 19.702 129.51 0a132 132 0 0 0 5.355 4.237a136 136 0 0 1-21.886 10.653c4.006 8.02 8.638 15.67 13.873 22.848c21.142-6.58 42.646-16.637 64.815-33.213c5.316-56.288-9.08-105.09-38.056-148.36M85.474 135.095c-12.645 0-23.015-11.805-23.015-26.18s10.149-26.2 23.015-26.2s23.236 11.804 23.015 26.2c.02 14.375-10.148 26.18-23.015 26.18m85.051 0c-12.645 0-23.014-11.805-23.014-26.18s10.148-26.2 23.014-26.2c12.867 0 23.236 11.804 23.015 26.2c0 14.375-10.148 26.18-23.015 26.18"/></svg></span><span class="lt" title="Slack"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#E01E5A" d="M53.841 161.32c0 14.832-11.987 26.82-26.819 26.82S.203 176.152.203 161.32c0-14.831 11.987-26.818 26.82-26.818H53.84zm13.41 0c0-14.831 11.987-26.818 26.819-26.818s26.819 11.987 26.819 26.819v67.047c0 14.832-11.987 26.82-26.82 26.82c-14.83 0-26.818-11.988-26.818-26.82z"/><path fill="#36C5F0" d="M94.07 53.638c-14.832 0-26.82-11.987-26.82-26.819S79.239 0 94.07 0s26.819 11.987 26.819 26.819v26.82zm0 13.613c14.832 0 26.819 11.987 26.819 26.819s-11.987 26.819-26.82 26.819H26.82C11.987 120.889 0 108.902 0 94.069c0-14.83 11.987-26.818 26.819-26.818z"/><path fill="#2EB67D" d="M201.55 94.07c0-14.832 11.987-26.82 26.818-26.82s26.82 11.988 26.82 26.82s-11.988 26.819-26.82 26.819H201.55zm-13.41 0c0 14.832-11.988 26.819-26.82 26.819c-14.831 0-26.818-11.987-26.818-26.82V26.82C134.502 11.987 146.489 0 161.32 0s26.819 11.987 26.819 26.819z"/><path fill="#ECB22E" d="M161.32 201.55c14.832 0 26.82 11.987 26.82 26.818s-11.988 26.82-26.82 26.82c-14.831 0-26.818-11.988-26.818-26.82V201.55zm0-13.41c-14.831 0-26.818-11.988-26.818-26.82c0-14.831 11.987-26.818 26.819-26.818h67.25c14.832 0 26.82 11.987 26.82 26.819s-11.988 26.819-26.82 26.819z"/></svg></span><span class="lt oidc" title="Keycloak, authentik, ZITADEL and any OIDC provider">+ OIDC</span></div></div>
           </div>
         </div>
-        <div class="sub">Passkeys by default. Every OAuth or OIDC provider, switched on in .env.</div>
+        <div class="sub">Passkeys by default. <span>Any OAuth or OIDC provider, set up in .env.</span></div>
       </article>
 
       <article class="widget M inbox" data-accent="pink" id="inbox">
@@ -1296,9 +1505,48 @@ claude mcp add --transport http \
         <div class="bottom"><div class="w-title">Built for phones too</div></div>
       </article>
 
-      <article class="widget S" data-accent="orange">
-        <div class="w-head"><svg class="ico"><use href="#i-clip"/></svg>Attachments</div>
-        <div class="bottom"><div class="big">100<small>MB</small></div><div class="sub">per file, on S3</div></div>
+      <article class="widget XL ivw" data-accent="yellow" data-bg="fill" id="ivW">
+        <div class="w-head"><svg class="ico"><use href="#i-issue"/></svg>Issue view<span class="meta">new in 1.1</span></div>
+        <div class="w-title">Build the issue page your team needs.</div>
+        <p class="w-text noShort">Every part of an issue is a widget: description, properties, comments, sub-issues, blockers, time left. Drag, resize and add them, and each project keeps its own layout.</p>
+        <div class="iv-demo" id="ivDemo" aria-hidden="true">
+          <div class="iv-page">
+            <div class="iv-bar">
+              <span class="iv-key">BARY-204</span><span class="iv-title">Passkey sign-in fails on Safari</span>
+              <span class="iv-btn iv-cust" id="ivCust">Customize</span>
+              <span class="iv-edit"><span class="iv-btn" id="ivAdd"><b>+</b>Add widget</span><span class="iv-btn pri" id="ivSave">Save layout</span></span>
+            </div>
+            <div class="iv-grid" id="ivGrid">
+              <div class="iw iw-desc" data-k="desc"><div class="iw-row"><span class="iw-h">Description</span>
+                <div class="iw-lines"><i style="--w:94%"></i><i style="--w:80%"></i><i style="--w:62%"></i><i class="x" style="--w:88%"></i></div>
+                <ul class="iw-check"><li class="on"><i></i>Reproduce on Safari 17</li><li id="ivChk"><i></i>Ship the fix</li></ul>
+              </div></div>
+              <div class="iw iw-prop" data-k="prop"><div class="iw-pl">
+                <div><span>Status</span><b id="ivStatus"><i class="iv-st"></i>Todo</b></div>
+                <div><span>Assignee</span><b><i class="iv-av" style="background:var(--brand-teal)">MK</i>Mara</b></div>
+                <div><span>Priority</span><b><i class="iv-pu">!</i>Urgent</b></div>
+                <div><span>Type</span><b><i class="iv-bug"></i>Bug</b></div>
+              </div></div>
+              <div class="iw iw-time" data-k="time"><div class="iw-row"><span class="iw-h">Time left</span>
+                <div class="iw-ring"><svg viewBox="0 0 36 36"><circle class="trk" r="15" cx="18" cy="18"/><circle class="val" id="ivRing" r="15" cx="18" cy="18" pathLength="100"/></svg><b id="ivDays">3d</b></div>
+              </div></div>
+              <div class="iw iw-prog" data-k="prog" hidden><div class="iw-row"><span class="iw-h">Sub-issues<em><b id="ivProgN">2</b> of 5</em></span>
+                <ul class="iw-subs"><li class="on"><i></i>Passkey prompt on iOS</li><li class="on"><i></i>ITP fallback</li><li id="ivSub3"><i></i>SameSite cookie</li></ul>
+                <div class="iw-seg" id="ivSeg"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+              </div></div>
+              <div class="iw iw-cmt" data-k="cmt"><div class="iw-row"><span class="iw-h">Comments</span>
+                <ul class="iw-feed" id="ivFeed"><li><i class="iv-av" style="background:var(--brand-pink)">AR</i><span>Users get logged out right after the redirect.</span></li><li><i class="iv-av" style="background:var(--brand-teal)">JS</i><span>Repro on Safari 17.4, the cookie is dropped.</span></li></ul>
+              </div></div>
+            </div>
+            <div class="iv-gal" id="ivGal"><span class="g">Add widget</span>
+              <span class="gi" data-g="prog"><svg class="ico"><use href="#i-list"/></svg>Sub-issues</span>
+              <span class="gi"><svg class="ico"><use href="#i-warn"/></svg>Blockers</span>
+              <span class="gi"><svg class="ico"><use href="#i-flow"/></svg>Parent</span>
+            </div>
+          </div>
+          <div class="iv-ghost" id="ivGhost"></div>
+          <svg class="mcursor" id="ivCur" viewBox="0 0 24 24"><path d="M5 3l14 7.5-6.2 1.6L10 18.5z"/></svg>
+        </div>
       </article>
 
       <article class="widget L rte" data-accent="blue" data-bg="gradient" id="rte">
@@ -1319,6 +1567,11 @@ claude mcp add --transport http \
           <div><span>Theme</span><b>Dark</b></div>
           <div><span>Ask before deleting</span><i class="toggle on"></i></div>
         </div>
+      </article>
+
+      <article class="widget S" data-accent="orange">
+        <div class="w-head"><svg class="ico"><use href="#i-clip"/></svg>Attachments</div>
+        <div class="bottom"><div class="big">100<small>MB</small></div><div class="sub">per file, on S3</div></div>
       </article>
 
       <article class="widget S" data-accent="teal">
@@ -1430,7 +1683,7 @@ claude mcp add --transport http \
 
     <div class="cta">
       <div><h2>Your tracker, your data, your rules.</h2><p>Free and open source under MIT. Star it, fork it, run it.</p></div>
-      <div class="acts"><a class="btn primary" href="/docs/getting-started/intro/">Get started</a><a class="btn quiet" href="https://github.com/Jafoson/Barynt" target="_blank" rel="noopener">GitHub</a></div>
+      <div class="acts"><a class="btn primary" href="/docs/getting-started/intro/">Get started</a><a class="btn quiet" href="https://github.com/barynt-dev/barynt-web" target="_blank" rel="noopener">GitHub</a></div>
     </div>
   </section>
 </main>
@@ -1456,11 +1709,11 @@ claude mcp add --transport http \
     </div>
     <div><h4>Product</h4><ul><li><a href="#start">Overview</a></li><li><a href="/docs/using-barynt/dashboards/">Dashboards</a></li><li><a href="/docs/using-barynt/shortcuts/">Shortcuts</a></li><li><a href="#releases">Changelog</a></li></ul></div>
     <div><h4>Docs</h4><ul><li><a href="/docs/getting-started/install/">Installer</a></li><li><a href="/docs/getting-started/compose/">Docker Compose</a></li><li><a href="/docs/getting-started/helm/">Kubernetes</a></li><li><a href="/docs/integrations/mcp/">MCP server</a></li><li><a href="/docs/integrations/api/">REST API</a></li></ul></div>
-    <div><h4>Project</h4><ul><li><a href="https://github.com/Jafoson/Barynt" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://github.com/Jafoson/Barynt/issues" target="_blank" rel="noopener">Issues</a></li><li><a href="https://github.com/Jafoson/Barynt/blob/main/LICENSE" target="_blank" rel="noopener">License</a></li></ul></div>
+    <div><h4>Project</h4><ul><li><a href="https://github.com/barynt-dev/barynt-web" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://github.com/barynt-dev/barynt-web/issues" target="_blank" rel="noopener">Issues</a></li><li><a href="https://github.com/barynt-dev/barynt-web/blob/main/LICENSE" target="_blank" rel="noopener">License</a></li></ul></div>
   </div>
 </footer>
 
-<dialog class="search-dlg" id="searchDlg" aria-label="Search the docs"><div id="searchUi"></div></dialog>
+<dialog class="search-dlg" id="searchDlg" aria-label="Search"><div class="dialog-frame"><button type="button" data-close-modal class="no-tr" id="searchCancel">Cancel</button><div class="search-container"><div id="searchUi"></div></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1516,10 +1769,10 @@ claude mcp add --transport http \
     $("#relNav").innerHTML = notes.map((x, j) => `<a href="#${relSlug(x.version)}"${j === i ? ' aria-current="page"' : ""}><b>${x.version}${j === 0 ? "<em>Latest</em>" : ""}</b><span class="no-tr">${relDate(x.date)}</span></a>`).join("");
     const inst = n.installer
       ? `<section class="rel-install"><h3>Install this release</h3><p>Each command installs or upgrades to exactly this version.</p>
-          <div class="tt-out">${relCmd("New server", `curl -fsSL ${n.installer.script} | sh`)}${relCmd("Existing installation", `barynt upgrade --version ${v}`)}${relCmd("Kubernetes", `helm upgrade --install barynt oci://ghcr.io/jafoson/charts/barynt --version ${v}`)}</div>
+          <div class="tt-out">${relCmd("New server", `curl -fsSL ${n.installer.script} | sh`)}${relCmd("Existing installation", `barynt upgrade --version ${v}`)}${relCmd("Kubernetes", `helm upgrade --install barynt oci://ghcr.io/barynt-dev/charts/barynt --version ${v}`)}</div>
           <div class="rel-links">${n.installer.sums ? `<a href="${n.installer.sums}" target="_blank" rel="noopener">Checksums</a>` : ""}${n.installer.signature ? `<a href="${n.installer.signature}" target="_blank" rel="noopener">Signature</a>` : ""}<a href="${n.url}" target="_blank" rel="noopener">All files</a></div></section>`
       : `<section class="rel-install none"><h3>No one-line installer for this release</h3><p>The installer arrived with a later release. This version runs with Docker Compose and its image:</p>
-          <div class="tt-out">${relCmd("The Docker image of this version", `docker pull ghcr.io/jafoson/barynt:${v}`)}</div>
+          <div class="tt-out">${relCmd("The Docker image of this version", `docker pull ghcr.io/barynt-dev/barynt:${v}`)}</div>
           <div class="rel-links"><a href="/docs/getting-started/compose/">Docker Compose guide</a><a href="${n.url}" target="_blank" rel="noopener">GitHub</a></div></section>`;
     const newer = notes[i - 1], older = notes[i + 1];
     $("#relBody").innerHTML = `<div class="rel-title"><h2 class="no-tr">Barynt ${v}</h2><span class="rn-meta no-tr">${relDate(n.date)} · <a href="${n.url}" target="_blank" rel="noopener">GitHub</a></span></div>
@@ -1548,11 +1801,10 @@ claude mcp add --transport http \
     const isRel = h === "releases" || h.startsWith("release-");
     $("#view-start").hidden = isRel;
     $("#view-releases").hidden = !isRel;
-    document.querySelectorAll("#nav a").forEach((a) => {
+    document.querySelectorAll("#nav a, .mmenu-site a[data-route]").forEach((a) => {
       const on = isRel ? a.dataset.route === "releases" : a.dataset.route === "start";
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-    $("#nav").classList.remove("open");
     if (isRel) { renderRelease(h); window.scrollTo(0, 0); }
     else if (SECTIONS.includes(h)) document.getElementById(h).scrollIntoView();
     else window.scrollTo(0, 0);
@@ -1566,13 +1818,13 @@ claude mcp add --transport http \
     { n: "List", tag: "Layout", t: "Every issue, one line each.", d: "Dense rows with real columns. Pick which ones show, resize them and act on an issue without touching the mouse.", b: ["Priority, ID, status, labels, assignee, updated", "Group and sort, collapse groups", "Shows as cards on a phone"], k: [["J", "K"], "move"], media: "list" },
     { n: "Dashboard", tag: "Layout", t: "The project at a glance.", d: "Widgets on a square grid, from a single number to a cumulative flow chart. For a project, for the workspace or arranged just for you.", b: ["24 widget kinds in fixed sizes", "Burn-up, cycle time, time in status, workload", "Notes, links, embeds and your own widgets"], media: "dashboard" },
     { n: "Custom views", tag: "Views", t: "Save the filter you keep rebuilding.", d: "Layout, filters, grouping and sorting saved as a view with its own name and icon. Keep it to yourself or share it.", b: ["Private, for the project or the whole workspace", "Shows up as a tab next to the defaults", "Unsaved changes are marked, never lost"], media: "views" },
-    { n: "Issue", tag: "Detail", t: "Everything about one issue.", d: "Open it in a side panel, as a full page or in a new tab. Description, activity and all properties sit together.", b: ["Rich text with mentions and #issue links", "Sub-issues, relations, attachments", "Public link to share one issue"], k: [["S", "P", "A"], "status · priority · assignee"], media: "issue" },
+    { n: "Issue", tag: "Detail", t: "Edit an issue, then arrange its page.", d: "Change status, priority and every other field right where you read it. The page itself is made of widgets: move them, remove them, add new ones and check the compact version for phone and side panel before you save the layout.", b: ["Every field editable in place, with shortcuts", "Drag, resize, remove and add widgets", "A wide and a compact layout, for you, the project or the workspace"], k: [["S", "P", "A"], "status · priority · assignee"], media: "issue", video: true },
     { n: "Command palette", tag: "Speed", t: "Go anywhere, do anything.", d: "Search issues, jump to a project or view and run actions from one box. Every shortcut is listed in the app and can be remapped.", b: ["Search across the workspace", "G then a letter to jump to a page", "? shows every shortcut"], k: [["⌘", "K"], "open"], media: "palette" },
     { n: "Phone", tag: "Mobile", t: "The full app in your pocket.", d: "Not a cut-down companion. Sheets slide up from the bottom, the key fields stay pinned while you scroll and the editor opens in place.", b: ["Swipe sheets away", "Lists turn into cards", "Touch targets of at least 44 px"], media: "phone" },
   ];
   const track = $("#carTrack"), tabs = $("#carTabs");
   track.innerHTML = SLIDES.map((x, i) => `<figure class="slide" id="slide-${i}" aria-roledescription="slide" aria-label="${i + 1} of ${SLIDES.length}: ${x.n}">
-      <img class="shot media" data-media="${x.media}" alt="${x.t}" loading="lazy" width="1600" height="800">
+      ${x.video ? `<video class="shot media" data-media="${x.media}" muted loop playsinline preload="none" aria-label="${x.t}"></video>` : `<img class="shot media" data-media="${x.media}" alt="${x.t}" loading="lazy" width="1600" height="800">`}
       <figcaption>
         <div><span class="tag">${x.tag}</span><h3>${x.t}</h3><p>${x.d}</p>
           ${x.k ? `<div class="keys"><span>${x.k[0].map((k) => `<kbd>${k}</kbd>`).join("")} ${x.k[1]}</span></div>` : ""}</div>
@@ -1583,7 +1835,13 @@ claude mcp add --transport http \
   const pad = (n) => String(n).padStart(2, "0");
   function carMark(i) {
     car = i;
-    track.querySelectorAll(".slide").forEach((el, j) => el.classList.toggle("on", j === i));
+    track.querySelectorAll(".slide").forEach((el, j) => {
+      el.classList.toggle("on", j === i);
+      // a recording plays only while its slide is the current one
+      const v = el.querySelector("video");
+      if (!v) return;
+      if (j === i && !matchMedia("(prefers-reduced-motion: reduce)").matches) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
+    });
     tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-selected", j === i));
     const tb = tabs.children[i]; if (tb.offsetLeft < tabs.scrollLeft || tb.offsetLeft + tb.offsetWidth > tabs.scrollLeft + tabs.clientWidth) tabs.scrollLeft = tb.offsetLeft - tabs.offsetLeft - 16;
     $("#carCount").textContent = `${pad(i + 1)} / ${pad(SLIDES.length)}`;
@@ -1743,6 +2001,169 @@ claude mcp add --transport http \
     }
   }, { threshold: 0.3 }).observe($("#dashW"));
 
+  /* ── Issue view widget: the issue page as widgets, in two columns like the
+     real page. A cursor customizes it like a dashboard (drag, add from the
+     gallery, resize, save), then the issue moves on by itself. FLIP keeps
+     every move a real animation. ── */
+  {
+    const demo = $("#ivDemo"), grid = $("#ivGrid"), cur = $("#ivCur"), ghost = $("#ivGhost"), gal = $("#ivGal");
+    const tile = (k) => grid.querySelector(`[data-k="${k}"]`);
+    // Four steps: the start, time left dragged up, sub-issues added, sub-issues resized.
+    // Columns 1–4 are the content, 5–6 the sidebar.
+    const WIDE = [
+      ["desc desc desc desc prop prop", "desc desc desc desc prop prop", "cmt cmt cmt cmt time time"],
+      ["desc desc desc desc time time", "desc desc desc desc prop prop", "cmt cmt cmt cmt prop prop"],
+      ["desc desc desc desc time time", "prog prog prog prog prop prop", "cmt cmt cmt cmt prop prop"],
+      ["desc desc desc desc time time", "prog prog cmt cmt prop prop", "prog prog cmt cmt prop prop"],
+    ];
+    // A phone stacks it, like the app does there.
+    const NARROW = [
+      ["prop prop prop prop prop prop", "desc desc desc desc desc desc", "desc desc desc desc desc desc", "cmt cmt cmt cmt time time", "cmt cmt cmt cmt time time"],
+      ["prop prop prop prop time time", "desc desc desc desc desc desc", "desc desc desc desc desc desc", "cmt cmt cmt cmt cmt cmt", "cmt cmt cmt cmt cmt cmt"],
+      ["prop prop prop prop time time", "desc desc desc desc desc desc", "prog prog prog prog prog prog", "cmt cmt cmt cmt cmt cmt", "cmt cmt cmt cmt cmt cmt"],
+      ["prop prop prop prop time time", "desc desc desc desc desc desc", "prog prog prog cmt cmt cmt", "prog prog prog cmt cmt cmt", "prog prog prog cmt cmt cmt"],
+    ];
+    let LAYOUTS = WIDE;
+    const pickLayouts = () => { LAYOUTS = grid.clientWidth >= 420 ? WIDE : NARROW; grid.classList.toggle("mono", LAYOUTS === NARROW); };
+    const setLayout = (i) => {
+      grid.style.gridTemplateRows = `repeat(${LAYOUTS[i].length}, minmax(0, 1fr))`;
+      grid.style.gridTemplateAreas = LAYOUTS[i].map((r) => `"${r}"`).join(" ");
+    };
+    grid.querySelectorAll(".iw").forEach((t) => (t.style.gridArea = t.dataset.k));
+    pickLayouts(); setLayout(0);
+    addEventListener("resize", () => { if (running) return; pickLayouts(); setLayout(0); });
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const rel = (r) => { const d = demo.getBoundingClientRect(); return { x: r.left - d.left, y: r.top - d.top, w: r.width, h: r.height }; };
+    const mid = (el) => { const r = rel(el.getBoundingClientRect()); return [r.x + r.w / 2, r.y + r.h / 2]; };
+    // Where tile `k` lands in layout `i` (the grid's tracks are equal).
+    function areaOf(i, k) {
+      let c0 = 9, c1 = -1, r0 = 9, r1 = -1;
+      LAYOUTS[i].forEach((row, y) => row.split(" ").forEach((n, x) => {
+        if (n === k) { c0 = Math.min(c0, x); c1 = Math.max(c1, x); r0 = Math.min(r0, y); r1 = Math.max(r1, y); }
+      }));
+      const g = rel(grid.getBoundingClientRect()), cs = getComputedStyle(grid);
+      const gx = parseFloat(cs.columnGap) || 0, gy = parseFloat(cs.rowGap) || 0;
+      const cols = LAYOUTS[i][0].split(" ").length, rows = LAYOUTS[i].length;
+      const cw = (g.w - (cols - 1) * gx) / cols, rh = (g.h - (rows - 1) * gy) / rows;
+      return { x: g.x + c0 * (cw + gx), y: g.y + r0 * (rh + gy), w: (c1 - c0 + 1) * cw + (c1 - c0) * gx, h: (r1 - r0 + 1) * rh + (r1 - r0) * gy };
+    }
+    function flip(change, ms = 650) {
+      const tiles = [...grid.querySelectorAll(".iw")];
+      const before = new Map(tiles.filter((t) => !t.hidden).map((t) => [t, t.getBoundingClientRect()]));
+      change();
+      for (const t of tiles) {
+        if (t.hidden) continue;
+        const a = t.getBoundingClientRect(), b = before.get(t);
+        if (!b) { t.animate([{ opacity: 0, transform: "scale(0.8)" }, { opacity: 1, transform: "none" }], { duration: ms, easing: "cubic-bezier(.2,.8,.3,1.3)" }); continue; }
+        if (Math.abs(a.left - b.left) + Math.abs(a.top - b.top) + Math.abs(a.width - b.width) + Math.abs(a.height - b.height) < 2) continue;
+        t.animate([
+          { transform: `translate(${b.left - a.left}px, ${b.top - a.top}px)`, width: `${b.width}px`, height: `${b.height}px` },
+          { transform: "none", width: `${a.width}px`, height: `${a.height}px` },
+        ], { duration: ms, easing: "cubic-bezier(.4,0,.2,1)" });
+      }
+    }
+    function cursorTo(x, y, ms = 600) {
+      cur.style.transitionDuration = `${ms}ms, 0.3s`;
+      cur.style.transform = `translate(${x}px, ${y}px)`;
+      return wait(ms);
+    }
+    async function click(el) {
+      const [x, y] = mid(el); await cursorTo(x, y, 650);
+      cur.classList.add("grab"); el.classList.add("press"); await wait(150);
+      cur.classList.remove("grab"); el.classList.remove("press"); await wait(220);
+    }
+    function ghostAt(r, animate = true) {
+      if (!animate) ghost.style.transition = "none";
+      Object.assign(ghost.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px`, height: `${r.h}px` });
+      if (!animate) { void ghost.offsetWidth; ghost.style.transition = ""; }
+      ghost.classList.add("on");
+    }
+    // Pick tile `k` up and drop it where layout `to` puts it.
+    async function drag(k, to) {
+      const t = tile(k), from = rel(t.getBoundingClientRect()), [x, y] = mid(t);
+      await cursorTo(x, y, 700);
+      cur.classList.add("grab"); t.classList.add("lift"); ghostAt(from, false); await wait(220);
+      const dest = areaOf(to, k); ghostAt(dest);
+      const dx = dest.x + dest.w / 2 - (from.x + from.w / 2), dy = dest.y + dest.h / 2 - (from.y + from.h / 2);
+      t.style.transition = "transform 0.8s cubic-bezier(.4,0,.2,1)";
+      t.style.transform = `translate(${dx}px, ${dy}px) rotate(-1deg)`;
+      await cursorTo(x + dx, y + dy, 800);
+      cur.classList.remove("grab"); ghost.classList.remove("on");
+      flip(() => { t.style.transition = "none"; t.style.transform = ""; t.classList.remove("lift"); setLayout(to); });
+      await wait(700); t.style.transition = "";
+    }
+    // Grab tile `k` by its corner and pull it to the size layout `to` gives it.
+    async function resize(k, to) {
+      const t = tile(k), from = rel(t.getBoundingClientRect());
+      await cursorTo(from.x + from.w - 7, from.y + from.h - 7, 700);
+      cur.classList.add("grab"); t.classList.add("lift"); ghostAt(from, false); await wait(220);
+      const dest = areaOf(to, k); ghostAt(dest);
+      await cursorTo(dest.x + dest.w - 7, dest.y + dest.h - 7, 800);
+      cur.classList.remove("grab"); ghost.classList.remove("on");
+      flip(() => { t.classList.remove("lift"); setLayout(to); });
+      await wait(700);
+    }
+    async function addFromGallery(k, to) {
+      await click($("#ivAdd")); gal.classList.add("on"); await wait(380);
+      const item = gal.querySelector(`[data-g="${k}"]`), [x, y] = mid(item);
+      await cursorTo(x, y, 500); item.classList.add("hot"); await wait(260);
+      cur.classList.add("grab"); await wait(140); cur.classList.remove("grab");
+      gal.classList.remove("on"); item.classList.remove("hot");
+      flip(() => { tile(k).hidden = false; setLayout(to); });
+      await wait(750);
+    }
+    const status = $("#ivStatus"), seg = $("#ivSeg").children, feed = $("#ivFeed");
+    function setStatus(on) {
+      status.innerHTML = on ? '<i class="iv-st prog"></i>In Progress' : '<i class="iv-st"></i>Todo';
+      status.classList.remove("flash"); void status.offsetWidth; status.classList.add("flash");
+    }
+    function setProgress(n) { [...seg].forEach((s, i) => s.classList.toggle("on", i < n)); $("#ivProgN").textContent = n; $("#ivSub3").classList.toggle("on", n > 2); }
+    function setTimeLeft(days) { $("#ivRing").style.strokeDashoffset = 100 - days * 20; $("#ivDays").textContent = `${days}d`; }
+    async function comment() {
+      const li = document.createElement("li");
+      li.innerHTML = '<i class="iv-av" style="background:var(--brand-teal)">MK</i><span><span class="dots"><i></i><i></i><i></i></span></span>';
+      feed.append(li); await wait(1300);
+      li.lastElementChild.textContent = "Fix is up for review 🎉";
+    }
+    function backToStart() {
+      flip(() => { tile("prog").hidden = true; setLayout(0); }, 800);
+      setStatus(false); setProgress(2); setTimeLeft(3); $("#ivChk").classList.remove("on");
+      feed.querySelectorAll("li:nth-child(n+3)").forEach((li) => li.remove());
+    }
+    let alive = false, running = false;
+    async function play() {
+      if (running) return; running = true;
+      while (alive) {
+        pickLayouts(); setLayout(0);
+        await wait(1300);
+        setStatus(true); await wait(1400);
+        // Customize: drag, add, resize, save — like the dashboard's edit mode.
+        const d = demo.getBoundingClientRect();
+        cur.style.transition = "none"; cur.style.transform = `translate(${d.width * 0.82}px, ${d.height * 0.92}px)`;
+        void cur.offsetWidth; cur.style.transition = ""; cur.classList.add("on");
+        await click($("#ivCust")); demo.classList.add("editing"); await wait(350);
+        await drag("time", 1); await wait(250);
+        await addFromGallery("prog", 2); await wait(250);
+        await resize("prog", 3); await wait(250);
+        await click($("#ivSave")); demo.classList.remove("editing");
+        await cursorTo(d.width * 0.86, d.height * 0.96, 650); cur.classList.remove("on");
+        // The issue moves on.
+        $("#ivChk").classList.add("on"); setProgress(3); await wait(700);
+        setTimeLeft(2); await comment(); await wait(3200);
+        backToStart(); await wait(1200);
+      }
+      running = false;
+    }
+    setTimeLeft(3);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) demo.classList.add("in");
+    else new IntersectionObserver(([e]) => {
+      alive = e.isIntersecting;
+      if (!alive) return;
+      demo.classList.add("in"); setTimeout(() => demo.classList.add("ready"), 900);
+      play();
+    }, { threshold: 0.35 }).observe($("#ivW"));
+  }
+
   /* ── Hero: cycle the screens, play each screen's highlights ── */
   {
     const stage = $("#stage"), tabs = $("#heroTabs");
@@ -1794,7 +2215,7 @@ claude mcp add --transport http \
 
   /* ── Self-host terminal: static commands, each one copyable ── */
   {
-    const URL = "https://github.com/Jafoson/Barynt/releases/latest/download/install.sh";
+    const URL = "https://github.com/barynt-dev/barynt-web/releases/latest/download/install.sh";
     const out = $("#hostOut"), copySrc = $("#hostCopy");
     const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
     // [comment, command] pairs; the command is shown and copied as is.
@@ -1812,7 +2233,7 @@ claude mcp add --transport http \
         ["Check Docker, memory, disk, DNS and health", "barynt doctor"],
       ],
       helm: [
-        ["The same image on Kubernetes, chart on GHCR", "helm install barynt oci://ghcr.io/jafoson/charts/barynt --version __VERSION__ -n barynt --create-namespace"],
+        ["The same image on Kubernetes, chart on GHCR", "helm install barynt oci://ghcr.io/barynt-dev/charts/barynt --version __VERSION__ -n barynt --create-namespace"],
         ["Open it locally", "kubectl port-forward -n barynt svc/barynt 3000:80"],
       ],
     };
@@ -1832,7 +2253,7 @@ claude mcp add --transport http \
   }
 
   /* ── Saved views widget: the active tab slides, the layout follows ── */
-  const VIEWS3 = [["list", "private"], ["board", "shared with project"], ["dash", "shared with workspace"]];
+  const VIEWS3 = [["list", "private"], ["board", "project"], ["dash", "workspace"]];
   const vTabs = $("#vTabs"), vInd = $("#vInd"), vPrev = $("#vPrev");
   let vI = 0, vTimer, vPause = 0;
   function vShow(i) {
@@ -2127,7 +2548,7 @@ claude mcp add --transport http \
 
   /* ── Keyboard: ⌘K / Ctrl K or / searches the docs, b/l/d switch views ── */
   document.addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); return; }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#searchDlg").open ? $("#searchDlg").close() : openSearch(); return; }
     if (e.target.closest("input, select, textarea") || e.metaKey || e.ctrlKey) return;
     if (e.key === "/") { e.preventDefault(); openSearch(); return; }
     const map = { b: "board", l: "list", d: "dashboard" };
@@ -2146,46 +2567,90 @@ claude mcp add --transport http \
   /* ── Theme toggle + mobile menu. The choice is shared with the docs, under
      the key Starlight reads. ── */
   try { const t = localStorage.getItem("starlight-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
-  $("#theme").addEventListener("click", () => {
-    const r = document.documentElement;
-    const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    r.dataset.theme = dark ? "light" : "dark";
-    try { localStorage.setItem("starlight-theme", r.dataset.theme); } catch {}
+  const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+  function setTheme(t) {
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem("starlight-theme", t); } catch {}
     applyMedia();
-  });
-
-  /* ── Docs search: Pagefind's UI over the docs index, in the page's
-     language; loaded on first use. German docs live under /de/docs/. ── */
-  let searchUi = null, searchLang = "";
-  function openSearch() {
-    const dlg = $("#searchDlg");
-    const mount = () => {
-      if (searchLang === LANG) return;
-      searchUi?.destroy?.();
-      searchUi = new window.PagefindUI({ element: "#searchUi", showSubResults: true, showImages: false, translations: LANG === "de" ? { placeholder: "Doku durchsuchen", zero_results: "Keine Treffer für [SEARCH_TERM]" } : { placeholder: "Search the docs" } });
-      searchLang = LANG;
-    };
-    if (!window.PagefindUI) {
-      const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/pagefind/pagefind-ui.css"; document.head.appendChild(css);
-      const js = document.createElement("script"); js.src = "/pagefind/pagefind-ui.js";
-      js.onload = () => { mount(); dlg.querySelector("input")?.focus(); };
-      document.head.appendChild(js);
-    } else mount();
-    dlg.showModal();
-    setTimeout(() => dlg.querySelector("input")?.focus(), 50);
+    syncPrefs();
   }
+  // The menu's switches show the theme and language in force.
+  function syncPrefs() {
+    $("#mTheme").value = isDark() ? "dark" : "light";
+    $("#mLang").value = LANG;
+  }
+  $("#theme").addEventListener("click", () => setTheme(isDark() ? "light" : "dark"));
+  $("#mTheme").addEventListener("change", (e) => setTheme(e.target.value));
+  $("#mLang").addEventListener("change", (e) => setLang(e.target.value));
+  syncPrefs();
+
+  /* ── Search: Pagefind's UI over the site's index (docs and changelog), in
+     the page's language, loaded on first use. Works like the docs' search
+     dialog (Starlight's Search.astro): ⌘K/Ctrl K, closes on a result or a
+     click outside. The changelog's records come from astro.config.mjs. ── */
+  const SEARCH_T = { en: { label: "Search", cancel: "Cancel", ctrl: "Ctrl" }, de: { label: "Suchen", cancel: "Abbrechen", ctrl: "Strg" } };
+  const isApple = /Mac|iPhone|iPod|iPad/i.test(navigator.platform);
+  function searchLabels() {
+    const t = SEARCH_T[LANG];
+    $("#searchLabel").textContent = t.label; $("#searchBtn").setAttribute("aria-label", t.label);
+    $("#searchDlg").setAttribute("aria-label", t.label); $("#searchCancel").textContent = t.cancel;
+    $("#searchKey").textContent = `${isApple ? "⌘" : t.ctrl} K`;
+  }
+  let searchUi = null, searchLang = "";
+  const searchDlg = $("#searchDlg"), searchFrame = searchDlg.querySelector(".dialog-frame");
+  function mountSearch() {
+    if (searchLang === LANG || !window.PagefindUI) return;
+    searchUi?.destroy?.();
+    $("#searchUi").innerHTML = "";
+    searchUi = new window.PagefindUI({ element: "#searchUi", bundlePath: "/pagefind/", showSubResults: true, showImages: false, translations: { placeholder: SEARCH_T[LANG].label },
+      // here a release's page is only a hash away; ?lang= is for the docs' search
+      processResult: (r) => {
+        const local = (u) => u.replace(/^\/\?lang=\w+#/, "#");
+        r.url = local(r.url);
+        r.sub_results = r.sub_results.map((x) => ({ ...x, url: local(x.url) }));
+      } });
+    searchLang = LANG;
+  }
+  const onSearchClick = (e) => {
+    const isLink = "href" in (e.target || {});
+    if (isLink || (document.body.contains(e.target) && !searchFrame.contains(e.target))) closeSearch();
+  };
+  function openSearch(e) {
+    searchDlg.showModal();
+    document.body.classList.add("search-open");
+    e?.stopPropagation();
+    addEventListener("click", onSearchClick);
+    if (!window.PagefindUI) {
+      const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/pagefind/pagefind-ui.css"; document.head.prepend(css);
+      const js = document.createElement("script"); js.src = "/pagefind/pagefind-ui.js";
+      js.onload = () => { mountSearch(); searchDlg.querySelector("input")?.focus(); };
+      document.head.appendChild(js);
+    } else { mountSearch(); searchDlg.querySelector("input")?.focus(); }
+  }
+  function closeSearch() { searchDlg.close(); }
+  searchDlg.addEventListener("close", () => { document.body.classList.remove("search-open"); removeEventListener("click", onSearchClick); });
   $("#searchBtn").addEventListener("click", openSearch);
-  $("#searchDlg").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
-  $("#searchKey").textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K";
+  $("#searchCancel").addEventListener("click", closeSearch);
+  searchLabels();
   // Docs links follow the page's language.
   document.addEventListener("click", (e) => {
     const a = e.target.closest('a[href^="/docs/"]');
     if (a && LANG === "de") { e.preventDefault(); location.href = "/de" + a.getAttribute("href"); }
   });
   matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => applyMedia());
-  $("#burger").addEventListener("click", (e) => {
-    const open = $("#nav").classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", open);
-  });
+  /* ── Menu on a phone: the site's sections, like the docs' menu ── */
+  function renderMenu() {
+    document.querySelector('.mmenu-site [data-route="docs"]').setAttribute("href", `${LANG === "de" ? "/de" : ""}/docs/getting-started/intro/`);
+  }
+  function setMenu(open) {
+    $("#mmenu").hidden = !open;
+    $("#burger").setAttribute("aria-expanded", open);
+    document.body.classList.toggle("menu-open", open);
+  }
+  $("#burger").addEventListener("click", () => setMenu($("#mmenu").hidden));
+  $("#mmenu").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#mmenu").hidden) setMenu(false); });
+  matchMedia("(min-width: 50.01rem)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 
   /* ── Language: English is the source; German is applied to text nodes and
      a few attributes, also to everything the page renders later. ── */
@@ -2317,7 +2782,8 @@ claude mcp add --transport http \
 "no enterprise tier": "kein Enterprise-Tarif",
 "Passkey": "Passkey",
 "+ OIDC": "+ OIDC",
-"Passkeys by default. Every OAuth or OIDC provider, switched on in .env.": "Passkeys als Standard. Jeder OAuth- oder OIDC-Anbieter, eingeschaltet in der .env.",
+"Passkeys by default.": "Passkeys als Standard.",
+"Any OAuth or OIDC provider, set up in .env.": "Jeder OAuth- oder OIDC-Anbieter, per .env.",
 "Inbox": "Posteingang",
 "new": "neu",
 "All read": "Alles gelesen",
@@ -2380,8 +2846,6 @@ claude mcp add --transport http \
 "many per instance, private projects": "viele pro Instanz, private Projekte",
 "Saved views": "Gespeicherte Ansichten",
 "private": "privat",
-"shared with project": "mit dem Projekt geteilt",
-"shared with workspace": "mit dem Workspace geteilt",
 "My bugs": "Meine Bugs",
 "Roadmap": "Roadmap",
 "Invites": "Einladungen",
@@ -2614,7 +3078,7 @@ claude mcp add --transport http \
 "Backups": "Backups",
 "barynt status and barynt doctor": "barynt status und barynt doctor",
 "terminal output · 1280 × 720": "Terminal-Ausgabe · 1280 × 720",
-"Barynt ships as one docker-compose.yml for local development and production, split by Compose profiles. The images are prebuilt and multi-arch on ghcr.io/jafoson/barynt.": "Barynt kommt als eine docker-compose.yml für lokale Entwicklung und Produktion, aufgeteilt in Compose-Profile. Die Images sind fertig gebaut und multi-arch auf ghcr.io/jafoson/barynt.",
+"Barynt ships as one docker-compose.yml for local development and production, split by Compose profiles. The images are prebuilt and multi-arch on ghcr.io/barynt-dev/barynt.": "Barynt kommt als eine docker-compose.yml für lokale Entwicklung und Produktion, aufgeteilt in Compose-Profile. Die Images sind fertig gebaut und multi-arch auf ghcr.io/barynt-dev/barynt.",
 "A Linux host with Docker and the Compose plugin": "Ein Linux-Host mit Docker und dem Compose-Plugin",
 "Ports 80 and 443 reachable, if you want automatic HTTPS": "Erreichbare Ports 80 und 443, wenn du automatisches HTTPS willst",
 "A domain whose DNS points at the host": "Eine Domain, deren DNS auf den Host zeigt",
@@ -3067,7 +3531,7 @@ claude mcp add --transport http \
 "upgrading": "Upgrades",
 "the app applies database migrations itself when it starts. use": "Die App spielt Datenbank-Migrationen beim Start selbst ein. Mit",
 "backups": "Backups",
-"barynt ships as one docker-compose.yml for local development and production, split by compose profiles. the images are prebuilt and multi-arch on ghcr.io/jafoson/barynt.": "Barynt kommt als eine docker-compose.yml für lokale Entwicklung und Produktion, aufgeteilt in Compose-Profile. Die Images sind fertig gebaut und multi-arch auf ghcr.io/jafoson/barynt.",
+"barynt ships as one docker-compose.yml for local development and production, split by compose profiles. the images are prebuilt and multi-arch on ghcr.io/barynt-dev/barynt.": "Barynt kommt als eine docker-compose.yml für lokale Entwicklung und Produktion, aufgeteilt in Compose-Profile. Die Images sind fertig gebaut und multi-arch auf ghcr.io/barynt-dev/barynt.",
 "a linux host with docker and the compose plugin": "Ein Linux-Host mit Docker und dem Compose-Plugin",
 "ports 80 and 443 reachable, if you want automatic https": "Erreichbare Ports 80 und 443, wenn du automatisches HTTPS willst",
 "a domain whose dns points at the host": "Eine Domain, deren DNS auf den Host zeigt",
@@ -3174,6 +3638,37 @@ claude mcp add --transport http \
 "go to settings": "Gehe zu den Einstellungen",
 "go to …": "Gehe zu …",
 "selected, press ⌘c": "Markiert, jetzt ⌘C drücken",
+"Issue view": "Issue-Ansicht",
+"new in 1.1": "neu in 1.1",
+"Build the issue page your team needs.": "Die Issue-Seite, wie dein Team sie braucht.",
+"Every part of an issue is a widget: description, properties, comments, sub-issues, blockers, time left. Drag, resize and add them, and each project keeps its own layout.": "Jeder Teil eines Issues ist ein Widget: Beschreibung, Eigenschaften, Kommentare, Unteraufgaben, Blocker, Restzeit. Verschieben, Größe ändern, hinzufügen: Jedes Projekt behält sein eigenes Layout.",
+"Customize": "Anpassen",
+"Add widget": "Widget hinzufügen",
+"Save layout": "Layout speichern",
+"Description": "Beschreibung",
+"Reproduce on Safari 17": "Auf Safari 17 nachstellen",
+"Ship the fix": "Fix ausliefern",
+"In Progress": "In Arbeit",
+"Time left": "Restzeit",
+"Watchers": "Beobachter",
+"notified": "benachrichtigt",
+"Sub-issues": "Unteraufgaben",
+"of 5": "von 5",
+"Repro on Safari 17.4, the cookie is dropped.": "Nachgestellt auf Safari 17.4, das Cookie fehlt.",
+"Fix is up for review 🎉": "Der Fix wartet aufs Review 🎉",
+"Blocked by": "Blockiert durch",
+"Blockers": "Blocker",
+"Parent": "Übergeordnet",
+"Time in status": "Zeit im Status",
+"Passkey prompt on iOS": "Passkey-Abfrage auf iOS",
+"ITP fallback": "ITP-Ausweichlösung",
+"SameSite cookie": "SameSite-Cookie",
+"Users get logged out right after the redirect.": "Nutzer werden direkt nach dem Redirect abgemeldet.",
+"Edit an issue, then arrange its page.": "Issue bearbeiten, dann die Seite anordnen.",
+"Change status, priority and every other field right where you read it. The page itself is made of widgets: move them, remove them, add new ones and check the compact version for phone and side panel before you save the layout.": "Status, Priorität und jedes andere Feld änderst du direkt dort, wo du sie liest. Die Seite selbst besteht aus Widgets: Verschiebe sie, entferne sie, füge neue hinzu und prüfe die kompakte Fassung für Handy und Seitenpanel, bevor du das Layout speicherst.",
+"Every field editable in place, with shortcuts": "Jedes Feld direkt bearbeitbar, mit Tastenkürzeln",
+"Drag, resize, remove and add widgets": "Widgets verschieben, vergrößern, entfernen und hinzufügen",
+"A wide and a compact layout, for you, the project or the workspace": "Ein breites und ein kompaktes Layout, für dich, das Projekt oder den Workspace",
 "sprint 14": "Sprint 14"
 };
   const PAT = [
@@ -3231,13 +3726,18 @@ claude mcp add --transport http \
     if (/^Barynt: /.test(document.title)) document.title = LANG === "de" ? "Barynt: der Issue-Tracker zum Selberhosten" : "Barynt: the issue tracker you host yourself";
     try { localStorage.setItem("barynt-lang", LANG); } catch {}
     trTree(document.body);
+    renderMenu();
+    syncPrefs();
+    searchLabels();
     applyMedia();
     if (!$("#view-releases").hidden) renderRelease(location.hash.slice(1));
     document.querySelectorAll(".langs span").forEach((s) => s.classList.toggle("on", s.textContent.trim() === LANG.toUpperCase()));
   }
   $("#langBtn").addEventListener("click", () => setLang(LANG === "de" ? "en" : "de"));
   let startLang = "en";
-  try { startLang = localStorage.getItem("barynt-lang") || ((navigator.language || "").toLowerCase().startsWith("de") ? "de" : "en"); } catch {}
+  // ?lang= (the search's links to a release) wins over the remembered language.
+  const urlLang = new URLSearchParams(location.search).get("lang");
+  try { startLang = (urlLang === "de" || urlLang === "en" ? urlLang : null) || localStorage.getItem("barynt-lang") || ((navigator.language || "").toLowerCase().startsWith("de") ? "de" : "en"); } catch {}
   setLang(startLang);
 })();
 </script>

@@ -1,6 +1,6 @@
 // Prepares the site for one Barynt release; `astro build` then builds it.
 //
-//   BARYNT_VERSION=1.0.13 bun run build    # a given release
+//   BARYNT_VERSION=1.0.2 bun run build     # a given release
 //   bun run build                          # the newest published release
 //
 // Everything version-bound comes from that release:
@@ -20,11 +20,11 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join, posix } from "node:path";
 import { marked } from "marked";
 
-const REPO = process.env.BARYNT_REPO || "Jafoson/Barynt";
+const REPO = process.env.BARYNT_REPO || "barynt-dev/barynt-web";
 const NOTES_SHOWN = 5;
 const SEMVER = /^\d+\.\d+\.\d+$/;
 
-const headers: Record<string, string> = { Accept: "application/vnd.github+json", "User-Agent": "barynt-site" };
+const headers: Record<string, string> = { Accept: "application/vnd.github+json", "User-Agent": "barynt-homepage" };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
 interface GhRelease { tag_name: string; draft: boolean; prerelease: boolean; published_at: string; html_url: string; assets: { name: string; browser_download_url: string }[] }
@@ -132,8 +132,6 @@ ${page}
 </body>
 </html>
 `;
-  // Generated next to the committed media; Astro copies public/ into dist/.
-  await writeFile("public/index.html", html);
   await writeFile("public/release.json", JSON.stringify({ version, title: data.title, notes: notes.map((n) => ({ version: n.version, date: n.date, url: n.url })) }, null, 2));
   await mkdir(".barynt", { recursive: true });
   await writeFile(".barynt/release.json", JSON.stringify({ version }));
@@ -163,7 +161,19 @@ ${page}
   }
   await fillMissingImages(".barynt/docs/guide");
   const dev = await prepareDevDocs(".barynt/docs/dev", ".barynt/docs/guide", ref);
+  // Generated next to the committed media; Astro copies public/ into dist/.
+  await writeFile("public/index.html", html);
   console.log(`Prepared Barynt ${version}: ${notes.length} release notes, ${images.length} images, docs from ${docs}${dev ? `, ${dev} developer pages` : ""}.`);
+}
+
+/** Extracts the paths matching `pattern` from .barynt/source.tar.gz. GNU tar
+ *  (CI) needs --wildcards for a pattern; bsdtar (macOS) matches patterns by
+ *  default and rejects the flag — so try GNU's form, then the plain one. */
+function untar(pattern: string) {
+  const args = ["tar", "-xzf", ".barynt/source.tar.gz", "-C", ".barynt", "--strip-components=1"];
+  const gnu = Bun.spawnSync([...args, "--wildcards", pattern], { stderr: "pipe" });
+  if (gnu.exitCode === 0) return gnu;
+  return Bun.spawnSync([...args, pattern], { stderr: "pipe" });
 }
 
 /** docs/guide/ of the Barynt repository at `ref` → .barynt/docs/guide/. */
@@ -173,9 +183,9 @@ async function fetchDocs(ref: string): Promise<boolean> {
   await rm(".barynt/docs", { recursive: true, force: true });
   await mkdir(".barynt", { recursive: true });
   await writeFile(".barynt/source.tar.gz", new Uint8Array(await res.arrayBuffer()));
-  const tar = Bun.spawnSync(["tar", "-xzf", ".barynt/source.tar.gz", "-C", ".barynt", "--strip-components=1", "--wildcards", "*/docs/guide/*"]);
+  const tar = untar("*/docs/guide/*");
   // A tag from before docs/dev existed simply has none (tar's exit code says so).
-  Bun.spawnSync(["tar", "-xzf", ".barynt/source.tar.gz", "-C", ".barynt", "--strip-components=1", "--wildcards", "*/docs/dev/*"]);
+  untar("*/docs/dev/*");
   await rm(".barynt/source.tar.gz");
   return tar.exitCode === 0 && existsSync(".barynt/docs/guide/_groups.json");
 }

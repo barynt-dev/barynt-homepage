@@ -9,6 +9,8 @@ import Symbols from "./Symbols.astro";
 const path = Astro.url.pathname;
 const de = path.startsWith("/de/");
 const other = de ? path.slice(3) : `/de${path}`;
+// The start page opens in the language of the docs page you came from.
+const home = de ? "/?lang=de" : "/?lang=en";
 const t = de
   ? { product: "Produkt", docs: "Doku", log: "Changelog", star: "Auf GitHub sternen" }
   : { product: "Product", docs: "Docs", log: "Changelog", star: "Star on GitHub" };
@@ -16,17 +18,17 @@ const t = de
 
 <Symbols />
 <div class="b-head" data-lang={de ? "de" : "en"}>
-  <a class="b-brand" href="/"><svg><use href="#logo" /></svg>Barynt <span class="b-tag">v{VERSION}</span></a>
+  <a class="b-brand" href={home}><svg><use href="#logo" /></svg>Barynt <span class="b-tag">v{VERSION}</span></a>
   <nav class="b-nav">
-    <a href="/">{t.product}</a>
+    <a href={home}>{t.product}</a>
     <a href={de ? "/de/docs/" : "/docs/"} aria-current="page">{t.docs}</a>
-    <a href="/#releases">{t.log}</a>
+    <a href={`${home}#releases`}>{t.log}</a>
   </nav>
   <div class="b-search"><Search /></div>
   <div class="b-right">
     <a class="b-lang" href={other} data-to={de ? "en" : "de"} aria-label="Sprache wechseln / Switch language"><span class:list={{ on: !de }}>EN</span><span class:list={{ on: de }}>DE</span></a>
     <button class="b-icon" id="b-theme" type="button" aria-label="Toggle light and dark"><svg><use href="#i-sun" /></svg></button>
-    <a class="b-stars" href="https://github.com/Jafoson/Barynt" target="_blank" rel="noopener"><svg><use href="#i-star" /></svg><span>{t.star}</span></a>
+    <a class="b-stars" href="https://github.com/barynt-dev/barynt-web" target="_blank" rel="noopener"><svg><use href="#i-star" /></svg><span>{t.star}</span></a>
   </div>
 </div>
 
