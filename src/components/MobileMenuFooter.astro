@@ -1,0 +1,29 @@
+---
+// The phone menu's footer (Starlight puts it at the bottom of the sidebar):
+// theme and language as two quiet native pickers, as on the start page.
+const path = Astro.url.pathname;
+const de = path.startsWith("/de/");
+const other = de ? path.slice(3) : `/de${path}`;
+const t = de ? { theme: "Design", dark: "Dunkel", light: "Hell" } : { theme: "Theme", dark: "Dark", light: "Light" };
+---
+
+<div class="b-prefs">
+  <label class="b-pick"><svg><use href="#i-sun" /></svg><select class="b-theme-pick" aria-label={t.theme}><option value="dark">{t.dark}</option><option value="light">{t.light}</option></select><svg class="chev"><use href="#i-chev" /></svg></label>
+  <label class="b-pick"><svg><use href="#i-globe" /></svg><select class="b-lang-pick" aria-label="Language / Sprache" data-other={other}><option value="en" selected={!de}>English</option><option value="de" selected={de}>Deutsch</option></select><svg class="chev"><use href="#i-chev" /></svg></label>
+</div>
+
+<script>
+  const theme = document.querySelector<HTMLSelectElement>(".b-theme-pick");
+  const lang = document.querySelector<HTMLSelectElement>(".b-lang-pick");
+  const sync = () => { if (theme) theme.value = document.documentElement.dataset.theme === "light" ? "light" : "dark"; };
+  theme?.addEventListener("change", () => {
+    document.documentElement.dataset.theme = theme.value;
+    try { localStorage.setItem("starlight-theme", theme.value); } catch {}
+  });
+  lang?.addEventListener("change", () => {
+    try { localStorage.setItem("barynt-lang", lang.value); } catch {}
+    location.href = lang.dataset.other || "/";
+  });
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  sync();
+</script>
