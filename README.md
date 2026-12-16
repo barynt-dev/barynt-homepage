@@ -38,8 +38,20 @@ only skips this step.
 bun install
 bun run build                        # newest Barynt release → dist/
 BARYNT_VERSION=1.0.2 bun run build   # a given one
-bun run preview                      # serve dist/
+bun run preview                      # serve dist/ on port 4322
 ```
+
+For a quick look while working (dev server with hot reload on port 4321,
+docs from a local Barynt clone next to this repository, `../barynt-web`):
+
+```sh
+bun run dev:local                    # BARYNT_DOCS_DIR overrides the clone's path
+bunx astro dev status | logs | stop  # the dev server runs in the background
+```
+
+Both servers listen on every interface, so they can be opened from another
+machine by hostname (`http://devserver:4321`). Vite only answers known hosts:
+`localhost` and `devserver`; add others with `DEV_ALLOWED_HOSTS=name1,name2`.
 
 `scripts/build.ts` prepares the release (start page → `public/index.html`,
 release images, Barynt's `docs/guide/` and `docs/dev/` at the tag → `.barynt/`), then
@@ -63,8 +75,10 @@ BARYNT_DOCS_DIR=../Barynt/docs/guide bun run dev   # http://localhost:4321/docs/
 | `scripts/build.ts`             | Picks the release, reads its notes, fills the template, fetches the docs                                          |
 | `astro.config.mjs`             | Starlight for `/docs/` (and `/de/docs/`), from Barynt's `docs/guide/`                                             |
 | `src/components/`              | Starlight overrides: the start page's top bar, the lead under the title, the edit link                            |
+| `src/footer.mjs`               | The site's footer (start page, legal pages), styles in `src/styles/footer.css`; the docs show only the legal links |
 | `src/plugins/`                 | GitHub alerts → callouts, `.md` links, image fallback between languages, `{{version}}`; the sidebar from `_groups.json` |
 | `src/styles/barynt.css`        | Barynt's colours and type on Starlight                                                                            |
+| `src/legal.mjs`, `src/pages/`  | Legal notice and privacy policy (`/impressum/`, `/privacy/`, German under `/de/`), layout in `src/layouts/Legal.astro` |
 | `.github/workflows/deploy.yml` | Build and deploy on dispatch, by hand or on push                                                                  |
 | `public/media/`                | Screenshots and videos of the app, copied into `dist/` as they are                                                |
 | `scripts/capture/`             | Records `public/media/` from a running Barynt                                                                     |
@@ -96,6 +110,23 @@ Real recordings of Barynt, in English and German, under `public/media/<lang>/`
 folder for the language it shows. They're recorded with Playwright from a
 running Barynt with seed data, see `scripts/capture/README.md`; record again
 when the app's look changes.
+
+## Legal notice and privacy policy
+
+`/impressum/` and `/privacy/` (German, the binding version, under `/de/`) are
+pages of their own, not part of the docs: `src/pages/` with the start page's
+top bar and footer (`src/layouts/Legal.astro`; the colours come from
+`src/styles/tokens.css`, which the build also inlines into the start page).
+They are linked from the site's footer, and under every docs page (`src/components/Footer.astro`). Name, address and e-mail come from `src/legal.mjs`; a build
+with `SITE_CNAME` set (the deploy) **fails while one of them is empty**, so the
+site never goes out without them. The privacy policy describes what the site
+does: change it with the site (new third-party resources, analytics, a contact
+form …) and bump `PRIVACY_UPDATED`.
+
+The fonts (Hanken Grotesk, JetBrains Mono) are served from the site itself:
+`scripts/build.ts` copies them from `@fontsource-variable/*` to
+`public/fonts/`. Nothing on the site loads from another server; keep it that
+way, or the privacy policy has to say so.
 
 ## Icons and link preview
 

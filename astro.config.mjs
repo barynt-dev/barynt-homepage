@@ -60,6 +60,12 @@ export default defineConfig({
   site: SITE,
   // GitHub Pages leaves `_`-folders alone only with .nojekyll; a plain name is simpler.
   build: { assets: "astro" },
+  // `dev` and `preview` listen on every interface, so the site can be opened from other machines
+  // on the network (e.g. a dev server reached by its hostname). Extra names via DEV_ALLOWED_HOSTS.
+  server: {
+    host: true,
+    allowedHosts: ["localhost", "devserver", ...(process.env.DEV_ALLOWED_HOSTS || "").split(",").filter(Boolean)],
+  },
   redirects: { "/docs": "/docs/getting-started/intro/", "/de/docs": "/de/docs/getting-started/intro/" },
   markdown: { processor: unified({ remarkPlugins: [githubAlerts, mdLinks(DOCS_DIR), version(VERSION)] }) },
   vite: {
@@ -90,6 +96,7 @@ export default defineConfig({
         MobileMenuFooter: "./src/components/MobileMenuFooter.astro",
         PageTitle: "./src/components/PageTitle.astro",
         EditLink: "./src/components/EditLink.astro",
+        Footer: "./src/components/Footer.astro",
       },
       customCss: ["./src/styles/barynt.css"],
       head: [
@@ -103,14 +110,8 @@ export default defineConfig({
               { tag: "meta", attrs: { name: "twitter:card", content: "summary_large_image" } },
             ]
           : []),
-        { tag: "link", attrs: { rel: "preconnect", href: "https://fonts.googleapis.com" } },
-        {
-          tag: "link",
-          attrs: {
-            rel: "stylesheet",
-            href: "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap",
-          },
-        },
+        // Served from the site itself (scripts/build.ts → public/fonts/), not from Google Fonts.
+        { tag: "link", attrs: { rel: "stylesheet", href: "/fonts/fonts.css" } },
       ],
     }),
     siteSearch,

@@ -1,0 +1,22 @@
+---
+// The legal notice (Impressum, § 5 DDG) at /impressum/ and /de/impressum/:
+// a page of its own (src/layouts/Legal.astro), not part of the docs.
+import ImpressumDe from "../../components/legal/ImpressumDe.astro";
+import ImpressumEn from "../../components/legal/ImpressumEn.astro";
+import Legal from "../../layouts/Legal.astro";
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: "de" } }];
+}
+
+const de = Astro.params.lang === "de";
+---
+
+<Legal
+  de={de}
+  page="impressum"
+  title={de ? "Impressum" : "Legal notice"}
+  description={de ? "Wer barynt.dev betreibt und wie du uns erreichst." : "Who runs barynt.dev and how to reach us."}
+>
+  {de ? <ImpressumDe /> : <ImpressumEn />}
+</Legal>

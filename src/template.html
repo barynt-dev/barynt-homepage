@@ -1,124 +1,12 @@
 <title>Barynt: the issue tracker you host yourself</title>
 <meta name="description" content="Barynt is an open-source issue tracker you host yourself.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 /* Layout concept: the start page IS a Barynt dashboard — features sit as
    widgets on the app's square 8/4/2-column grid; the docs reuse the same
    surfaces (tonal containers, 22px widget radius) in a three-column reader. */
-:root {
-  --font-ui: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
-
-  /* Barynt light scheme (styles/colors.scss) */
-  --primary: rgb(0 105 114);
-  --on-primary: rgb(255 255 255);
-  --primary-container: rgb(142 242 255);
-  --on-primary-container: rgb(0 79 86);
-  --secondary: rgb(120 89 0);
-  --secondary-container: rgb(255 223 158);
-  --on-secondary-container: rgb(91 67 0);
-  --tertiary: rgb(155 59 114);
-  --tertiary-container: rgb(255 216 232);
-  --on-tertiary-container: rgb(125 34 89);
-  --info: rgb(20 104 92);
-  --warning: rgb(158 100 0);
-  --surface: rgb(242 251 255);
-  --on-surface: rgb(21 29 32);
-  --on-surface-variant: rgb(58 73 79);
-  --outline: rgb(106 121 128);
-  --outline-variant: rgb(185 201 208);
-  --surface-container-lowest: rgb(255 255 255);
-  --surface-container-low: rgb(237 245 249);
-  --surface-container: rgb(231 239 243);
-  --surface-container-high: rgb(225 233 238);
-  --surface-container-highest: rgb(219 228 232);
-  --code-keyword: rgb(126 60 178);
-  --code-string: rgb(28 116 62);
-  --code-comment: rgb(122 126 112);
-
-  /* Brand seeds + widget accents — same in both themes */
-  --brand-teal: #0f95a2;
-  --brand-teal-2: #32bdc4;
-  --brand-yellow: #fdc94f;
-  --brand-pink: #d369a2;
-  --chart-1: #3b7bd5;
-  --green: #3f9a6d;
-  --red: #e05252;
-  --ink: rgb(11 16 18);
-
-  --widget-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 0.5rem 1.5rem rgb(0 40 50 / 0.08);
-  --hatch: color-mix(in srgb, var(--on-surface) 6%, transparent);
-
-  --radius: 0.5rem;
-  --radius-widget: 1.375rem;
-  --head-mix: 62%;
-  --pill: 999px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --primary: rgb(107 214 228);
-    --on-primary: rgb(0 54 60);
-    --primary-container: rgb(0 79 86);
-    --on-primary-container: rgb(142 242 255);
-    --secondary: rgb(242 191 70);
-    --secondary-container: rgb(91 67 0);
-    --on-secondary-container: rgb(255 223 158);
-    --tertiary: rgb(255 175 213);
-    --tertiary-container: rgb(125 34 89);
-    --on-tertiary-container: rgb(255 216 232);
-    --info: rgb(130 213 201);
-    --warning: rgb(226 160 60);
-    --surface: rgb(12 21 24);
-    --on-surface: rgb(219 228 232);
-    --on-surface-variant: rgb(185 201 208);
-    --outline: rgb(132 147 154);
-    --outline-variant: rgb(58 73 79);
-    --surface-container-lowest: rgb(7 15 18);
-    --surface-container-low: rgb(21 29 32);
-    --surface-container: rgb(25 33 36);
-    --surface-container-high: rgb(35 43 46);
-    --surface-container-highest: rgb(46 54 57);
-    --code-keyword: rgb(198 160 246);
-    --code-string: rgb(158 206 142);
-    --code-comment: rgb(120 124 110);
-    --widget-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0.5rem 1.5rem rgb(0 0 0 / 0.22);
-    --head-mix: 90%;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --primary: rgb(107 214 228);
-  --on-primary: rgb(0 54 60);
-  --primary-container: rgb(0 79 86);
-  --on-primary-container: rgb(142 242 255);
-  --secondary: rgb(242 191 70);
-  --secondary-container: rgb(91 67 0);
-  --on-secondary-container: rgb(255 223 158);
-  --tertiary: rgb(255 175 213);
-  --tertiary-container: rgb(125 34 89);
-  --on-tertiary-container: rgb(255 216 232);
-  --info: rgb(130 213 201);
-  --warning: rgb(226 160 60);
-  --surface: rgb(12 21 24);
-  --on-surface: rgb(219 228 232);
-  --on-surface-variant: rgb(185 201 208);
-  --outline: rgb(132 147 154);
-  --outline-variant: rgb(58 73 79);
-  --surface-container-lowest: rgb(7 15 18);
-  --surface-container-low: rgb(21 29 32);
-  --surface-container: rgb(25 33 36);
-  --surface-container-high: rgb(35 43 46);
-  --surface-container-highest: rgb(46 54 57);
-  --code-keyword: rgb(198 160 246);
-  --code-string: rgb(158 206 142);
-  --code-comment: rgb(120 124 110);
-  --widget-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0.5rem 1.5rem rgb(0 0 0 / 0.22);
-  --head-mix: 90%;
-  color-scheme: dark;
-}
+/*__TOKENS__*/
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -1194,14 +1082,7 @@ html:not([lang="de"]) .langbtn [data-l="en"], html[lang="de"] .langbtn [data-l="
 .cta .acts { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 @media (max-width: 760px) { .cta { grid-template-columns: 1fr; } }
 
-footer { margin-top: 4rem; border-top: 1px solid var(--outline-variant); }
-footer .wrap { padding-block: 2.5rem 3rem; display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 2rem; font-size: 0.875rem; }
-footer h4 { margin: 0 0 0.75rem; font-size: 0.75rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface-variant); font-weight: 500; }
-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
-footer a { text-decoration: none; color: var(--on-surface-variant); }
-footer a:hover { color: var(--on-surface); }
-footer .about { display: grid; gap: 0.75rem; align-content: start; color: var(--on-surface-variant); }
-@media (max-width: 760px) { footer .wrap { grid-template-columns: 1fr 1fr; } footer .about { grid-column: 1 / -1; } }
+/*__FOOTER_CSS__*/
 
 .toast { position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 1rem); opacity: 0; padding: 0.625rem 1rem; border-radius: var(--pill); background: var(--on-surface); color: var(--surface); font-size: 0.875rem; font-weight: 600; transition: 0.2s; pointer-events: none; z-index: 40; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -1700,18 +1581,7 @@ claude mcp add --transport http \
   </div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="about">
-      <a class="brand" href="#start"><svg><use href="#logo"/></svg>Barynt</a>
-      <span>The open-source issue tracker you host yourself.</span>
-      <span style="font-size:.75rem">MIT License · v__VERSION__</span>
-    </div>
-    <div><h4>Product</h4><ul><li><a href="#start">Overview</a></li><li><a href="/docs/using-barynt/dashboards/">Dashboards</a></li><li><a href="/docs/using-barynt/shortcuts/">Shortcuts</a></li><li><a href="#releases">Changelog</a></li></ul></div>
-    <div><h4>Docs</h4><ul><li><a href="/docs/getting-started/install/">Installer</a></li><li><a href="/docs/getting-started/compose/">Docker Compose</a></li><li><a href="/docs/getting-started/helm/">Kubernetes</a></li><li><a href="/docs/integrations/mcp/">MCP server</a></li><li><a href="/docs/integrations/api/">REST API</a></li></ul></div>
-    <div><h4>Project</h4><ul><li><a href="https://github.com/barynt-dev/barynt-web" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://github.com/barynt-dev/barynt-web/issues" target="_blank" rel="noopener">Issues</a></li><li><a href="https://github.com/barynt-dev/barynt-web/blob/main/LICENSE" target="_blank" rel="noopener">License</a></li></ul></div>
-  </div>
-</footer>
+<!--__FOOTER__-->
 
 <dialog class="search-dlg" id="searchDlg" aria-label="Search"><div class="dialog-frame"><button type="button" data-close-modal class="no-tr" id="searchCancel">Cancel</button><div class="search-container"><div id="searchUi"></div></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -2632,9 +2502,9 @@ claude mcp add --transport http \
   $("#searchBtn").addEventListener("click", openSearch);
   $("#searchCancel").addEventListener("click", closeSearch);
   searchLabels();
-  // Docs links follow the page's language.
+  // Docs and legal links follow the page's language.
   document.addEventListener("click", (e) => {
-    const a = e.target.closest('a[href^="/docs/"]');
+    const a = e.target.closest('a[href^="/docs/"], a[href="/impressum/"], a[href="/privacy/"]');
     if (a && LANG === "de") { e.preventDefault(); location.href = "/de" + a.getAttribute("href"); }
   });
   matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => applyMedia());
@@ -2977,6 +2847,8 @@ claude mcp add --transport http \
 "Installer": "Installer",
 "Docker Compose": "Docker Compose",
 "License": "Lizenz",
+"Legal notice": "Impressum",
+"Privacy": "Datenschutz",
 "Getting started": "Erste Schritte",
 "Introduction": "Einführung",
 "New": "Neu",

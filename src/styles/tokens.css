@@ -1,0 +1,114 @@
+/* Barynt's colours, type and radii, light and dark (styles/colors.scss in the app).
+   Shared by the start page (scripts/build.ts inlines it into src/template.html)
+   and the legal pages (src/layouts/Legal.astro). */
+:root {
+  --font-ui: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+
+  /* Barynt light scheme (styles/colors.scss) */
+  --primary: rgb(0 105 114);
+  --on-primary: rgb(255 255 255);
+  --primary-container: rgb(142 242 255);
+  --on-primary-container: rgb(0 79 86);
+  --secondary: rgb(120 89 0);
+  --secondary-container: rgb(255 223 158);
+  --on-secondary-container: rgb(91 67 0);
+  --tertiary: rgb(155 59 114);
+  --tertiary-container: rgb(255 216 232);
+  --on-tertiary-container: rgb(125 34 89);
+  --info: rgb(20 104 92);
+  --warning: rgb(158 100 0);
+  --surface: rgb(242 251 255);
+  --on-surface: rgb(21 29 32);
+  --on-surface-variant: rgb(58 73 79);
+  --outline: rgb(106 121 128);
+  --outline-variant: rgb(185 201 208);
+  --surface-container-lowest: rgb(255 255 255);
+  --surface-container-low: rgb(237 245 249);
+  --surface-container: rgb(231 239 243);
+  --surface-container-high: rgb(225 233 238);
+  --surface-container-highest: rgb(219 228 232);
+  --code-keyword: rgb(126 60 178);
+  --code-string: rgb(28 116 62);
+  --code-comment: rgb(122 126 112);
+
+  /* Brand seeds + widget accents — same in both themes */
+  --brand-teal: #0f95a2;
+  --brand-teal-2: #32bdc4;
+  --brand-yellow: #fdc94f;
+  --brand-pink: #d369a2;
+  --chart-1: #3b7bd5;
+  --green: #3f9a6d;
+  --red: #e05252;
+  --ink: rgb(11 16 18);
+
+  --widget-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 0.5rem 1.5rem rgb(0 40 50 / 0.08);
+  --hatch: color-mix(in srgb, var(--on-surface) 6%, transparent);
+
+  --radius: 0.5rem;
+  --radius-widget: 1.375rem;
+  --head-mix: 62%;
+  --pill: 999px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: rgb(107 214 228);
+    --on-primary: rgb(0 54 60);
+    --primary-container: rgb(0 79 86);
+    --on-primary-container: rgb(142 242 255);
+    --secondary: rgb(242 191 70);
+    --secondary-container: rgb(91 67 0);
+    --on-secondary-container: rgb(255 223 158);
+    --tertiary: rgb(255 175 213);
+    --tertiary-container: rgb(125 34 89);
+    --on-tertiary-container: rgb(255 216 232);
+    --info: rgb(130 213 201);
+    --warning: rgb(226 160 60);
+    --surface: rgb(12 21 24);
+    --on-surface: rgb(219 228 232);
+    --on-surface-variant: rgb(185 201 208);
+    --outline: rgb(132 147 154);
+    --outline-variant: rgb(58 73 79);
+    --surface-container-lowest: rgb(7 15 18);
+    --surface-container-low: rgb(21 29 32);
+    --surface-container: rgb(25 33 36);
+    --surface-container-high: rgb(35 43 46);
+    --surface-container-highest: rgb(46 54 57);
+    --code-keyword: rgb(198 160 246);
+    --code-string: rgb(158 206 142);
+    --code-comment: rgb(120 124 110);
+    --widget-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0.5rem 1.5rem rgb(0 0 0 / 0.22);
+    --head-mix: 90%;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --primary: rgb(107 214 228);
+  --on-primary: rgb(0 54 60);
+  --primary-container: rgb(0 79 86);
+  --on-primary-container: rgb(142 242 255);
+  --secondary: rgb(242 191 70);
+  --secondary-container: rgb(91 67 0);
+  --on-secondary-container: rgb(255 223 158);
+  --tertiary: rgb(255 175 213);
+  --tertiary-container: rgb(125 34 89);
+  --on-tertiary-container: rgb(255 216 232);
+  --info: rgb(130 213 201);
+  --warning: rgb(226 160 60);
+  --surface: rgb(12 21 24);
+  --on-surface: rgb(219 228 232);
+  --on-surface-variant: rgb(185 201 208);
+  --outline: rgb(132 147 154);
+  --outline-variant: rgb(58 73 79);
+  --surface-container-lowest: rgb(7 15 18);
+  --surface-container-low: rgb(21 29 32);
+  --surface-container: rgb(25 33 36);
+  --surface-container-high: rgb(35 43 46);
+  --surface-container-highest: rgb(46 54 57);
+  --code-keyword: rgb(198 160 246);
+  --code-string: rgb(158 206 142);
+  --code-comment: rgb(120 124 110);
+  --widget-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 0.5rem 1.5rem rgb(0 0 0 / 0.22);
+  --head-mix: 90%;
+  color-scheme: dark;
+}

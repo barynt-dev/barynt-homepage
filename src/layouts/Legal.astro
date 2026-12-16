@@ -1,0 +1,146 @@
+---
+// The legal pages (legal notice, privacy policy): pages of their own in the
+// start page's look, with its top bar and footer, not part of the docs.
+// German is the binding version (/de/…), English a translation (/…).
+import Symbols from "../components/Symbols.astro";
+import { legalPath } from "../legal.mjs";
+import { VERSION } from "../site.mjs";
+import { siteFooter } from "../footer.mjs";
+import "../styles/tokens.css";
+import "../styles/footer.css";
+
+interface Props {
+  de: boolean;
+  /** "impressum" or "privacy": the page, for the language switch and the footer. */
+  page: "impressum" | "privacy";
+  title: string;
+  description: string;
+}
+const { de, page, title, description } = Astro.props;
+const home = de ? "/?lang=de" : "/?lang=en";
+const docs = de ? "/de/docs/getting-started/intro/" : "/docs/getting-started/intro/";
+const t = de
+  ? { product: "Produkt", docs: "Doku", log: "Changelog", star: "Auf GitHub sternen", theme: "Hell und dunkel umschalten" }
+  : { product: "Product", docs: "Docs", log: "Changelog", star: "Star on GitHub", theme: "Toggle light and dark" };
+---
+
+<!doctype html>
+<html lang={de ? "de" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title} · Barynt</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0e1516" />
+    <link rel="alternate" hreflang="de" href={legalPath(page, true)} />
+    <link rel="alternate" hreflang="en" href={legalPath(page, false)} />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <script is:inline>
+      // The theme the start page and the docs remember, before the first paint.
+      try { const t = localStorage.getItem("starlight-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+    </script>
+  </head>
+  <body>
+    <Symbols />
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href={home}><svg><use href="#logo" /></svg>Barynt <span class="tag">v{VERSION}</span></a>
+        <nav class="nav">
+          <a href={home}>{t.product}</a>
+          <a href={docs}>{t.docs}</a>
+          <a href={`${home}#releases`}>{t.log}</a>
+        </nav>
+        <span class="spacer"></span>
+        <a class="langbtn" href={legalPath(page, !de)} data-to={de ? "en" : "de"} aria-label="Sprache wechseln / Switch language"><span class:list={{ on: !de }}>EN</span><span class:list={{ on: de }}>DE</span></a>
+        <button class="iconbtn" id="theme" type="button" aria-label={t.theme}><svg><use href="#i-sun" /></svg></button>
+        <a class="stars" href="https://github.com/barynt-dev/barynt-web" target="_blank" rel="noopener"><svg class="ico"><use href="#i-star" /></svg><span class="stars-label">{t.star}</span></a>
+      </div>
+    </header>
+
+    <main class="wrap legal">
+      <h1>{title}</h1>
+      <slot />
+    </main>
+
+    <Fragment set:html={siteFooter({ version: VERSION, de })} />
+
+    <script is:inline>
+      // Language and theme are shared with the start page and the docs (localStorage).
+      const remember = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+      remember("barynt-lang", document.documentElement.lang);
+      document.querySelector(".langbtn")?.addEventListener("click", (e) => remember("barynt-lang", e.currentTarget.dataset.to));
+      document.getElementById("theme")?.addEventListener("click", () => {
+        const r = document.documentElement;
+        const now = r.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        r.dataset.theme = now === "light" ? "dark" : "light";
+        remember("starlight-theme", r.dataset.theme);
+      });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--on-surface);
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+  code { font-family: var(--font-mono); font-size: 0.875em; padding: 0.0625rem 0.3125rem; border-radius: 0.3125rem; background: var(--surface-container-high); }
+  .wrap {
+    max-width: 76rem;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  /* Top bar: the start page's, without search and menu. */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4);
+    border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 60%, transparent);
+  }
+  .topbar .wrap { display: flex; align-items: center; gap: 1.25rem; height: 3.75rem; max-width: none; padding-inline: max(24px, env(safe-area-inset-left, 0px)); }
+  .brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.1875rem; letter-spacing: -0.02em; text-decoration: none; color: var(--on-surface); }
+  .brand svg { width: 1.75rem; height: 1.75rem; }
+  .brand .tag { font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0; padding: 0.125rem 0.4375rem; border-radius: var(--pill); background: var(--surface-container-high); color: var(--on-surface-variant); }
+  .nav { display: flex; gap: 0.25rem; }
+  .nav a { padding: 0.375rem 0.75rem; border-radius: var(--pill); text-decoration: none; font-size: 0.9375rem; font-weight: 500; color: var(--on-surface-variant); }
+  .nav a:hover { background: var(--surface-container-high); color: var(--on-surface); }
+  .spacer { flex: 1; }
+  .langbtn { display: inline-flex; gap: 0.125rem; padding: 0.1875rem; border-radius: var(--pill); background: var(--surface-container-high); text-decoration: none; }
+  .langbtn span { padding: 0.1875rem 0.5rem; border-radius: var(--pill); font: 600 0.75rem var(--font-mono); color: var(--on-surface-variant); }
+  .langbtn .on { background: var(--surface-container-lowest); color: var(--on-surface); box-shadow: 0 1px 2px rgb(0 0 0 / 0.15); }
+  .iconbtn { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; margin-left: -0.5rem; border-radius: var(--pill); border: 0; background: transparent; color: var(--on-surface-variant); cursor: pointer; }
+  .iconbtn:hover { background: var(--surface-container-high); color: var(--on-surface); }
+  .iconbtn svg, .ico { width: 1.125rem; height: 1.125rem; flex: none; }
+  .stars { display: inline-flex; align-items: center; gap: 0.375rem; height: 2.25rem; margin-left: -0.5rem; padding: 0 0.875rem; border-radius: var(--pill); border: 1px solid var(--outline-variant); text-decoration: none; font-size: 0.875rem; font-weight: 600; }
+  .stars:hover { background: var(--surface-container); }
+  @media (max-width: 72rem) { .stars .stars-label { display: none; } .stars { width: 2.25rem; padding: 0; justify-content: center; } }
+  @media (max-width: 50rem) { .topbar .wrap { gap: 0.5rem; padding-inline: max(16px, env(safe-area-inset-left, 0px)); } .nav, .stars { display: none; } }
+
+  /* The text: one readable column. */
+  .legal { max-width: 46rem; padding-block: 3.5rem 1rem; }
+  .legal h1 { margin: 0 0 1.5rem; font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; text-wrap: balance; }
+  .legal h2 { margin: 2.5rem 0 0.75rem; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; scroll-margin-top: 5rem; }
+  .legal p, .legal ul { margin: 0 0 1rem; color: var(--on-surface-variant); }
+  .legal ul { padding-left: 1.25rem; }
+  .legal li + li { margin-top: 0.25rem; }
+  .legal strong { color: var(--on-surface); }
+  .legal a { color: var(--primary); text-underline-offset: 0.15em; }
+  .legal .note { padding: 0.75rem 1rem; border-radius: 0.75rem; background: var(--surface-container-low); font-size: 0.9375rem; }
+  .legal small { color: var(--outline); }
+
+</style>

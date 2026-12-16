@@ -1,0 +1,110 @@
+---
+import { PRIVACY_UPDATED, legalPath } from "../../legal.mjs";
+import Operator from "./Operator.astro";
+
+const updated = new Date(PRIVACY_UPDATED).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
+---
+
+<p>
+  Kurz gesagt: barynt.dev ist eine statische Website. Sie setzt keine Cookies, zählt keine Besuche, zeigt keine Werbung
+  und lädt nichts von fremden Servern. Wir selbst speichern keine Daten über dich. Was beim Aufruf trotzdem anfällt,
+  steht hier.
+</p>
+
+<h2 id="verantwortlicher">Verantwortlicher</h2>
+<Operator de />
+<p>Einen Datenschutzbeauftragten haben wir nicht; er ist nicht vorgeschrieben. Schreib bei Fragen einfach an die E-Mail-Adresse oben.</p>
+
+<h2 id="hosting">Hosting und Server-Logs</h2>
+<p>
+  Die Website (Startseite und Doku) liegt bei <strong>GitHub Pages</strong>, einem Dienst der GitHub, Inc., 88 Colin P.
+  Kelly Jr. Street, San Francisco, CA 94107, USA. Damit dein Browser die Seite bekommt, verarbeitet GitHub bei jedem
+  Aufruf technisch notwendige Daten:
+</p>
+<ul>
+  <li>deine IP-Adresse,</li>
+  <li>Datum und Uhrzeit des Aufrufs,</li>
+  <li>die aufgerufene Adresse und die Seite, von der du kamst (Referrer),</li>
+  <li>Browser und Betriebssystem (User-Agent).</li>
+</ul>
+<p>
+  GitHub nutzt diese Daten, um die Seite auszuliefern und um Angriffe und Missbrauch zu erkennen, und speichert sie dazu
+  in Server-Logs. Wir haben auf diese Logs keinen Zugriff und bekommen keine Besucherstatistik. Rechtsgrundlage ist
+  unser berechtigtes Interesse an einer sicheren, erreichbaren Website (Art. 6 Abs. 1 lit. f DSGVO).
+</p>
+<p>
+  Die Daten können dabei in die USA übermittelt werden. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert;
+  für solche Unternehmen gilt der Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Wie lange GitHub die Logs
+  aufbewahrt und was sonst gilt, steht in der
+  <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.
+</p>
+
+<h2 id="ressourcen">Schriften und andere Ressourcen</h2>
+<p>
+  Schriften (Hanken Grotesk, JetBrains Mono), Bilder, Videos und die Suche kommen vom selben Server wie die Seite. Es
+  gibt keine eingebundenen Dienste Dritter: kein Google Fonts, kein CDN, keine Analyse, keine eingebetteten Videos oder
+  Karten. Dein Browser baut beim Lesen der Seite also keine Verbindung zu anderen Anbietern auf.
+</p>
+
+<h2 id="speicher">Einstellungen im Browser</h2>
+<p>
+  Damit die Seite sich deine Wahl merkt, legt sie im Speicher deines Browsers (localStorage und sessionStorage) ab:
+</p>
+<ul>
+  <li>das Farbschema, hell oder dunkel (<code>starlight-theme</code>),</li>
+  <li>die Sprache, Deutsch oder Englisch (<code>barynt-lang</code>),</li>
+  <li>in der Doku, welche Gruppen der Seitenleiste offen sind, und welchen Reiter du bei Code-Beispielen gewählt hast.</li>
+</ul>
+<p>
+  Diese Werte bleiben auf deinem Gerät und werden nie an uns oder andere übertragen. Sie sind für die Funktionen nötig,
+  die du ausdrücklich nutzt (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst sie jederzeit in den Einstellungen deines Browsers
+  löschen.
+</p>
+
+<h2 id="suche">Suche</h2>
+<p>
+  Die Suche (Pagefind) läuft vollständig in deinem Browser. Sie lädt ihren Index von dieser Website; was du eintippst,
+  verlässt dein Gerät nicht.
+</p>
+
+<h2 id="github">Links zu GitHub und der Installer</h2>
+<p>
+  Der Quellcode, die Issues und die Releases von Barynt liegen auf GitHub. Folgst du einem Link dorthin oder lädst den
+  Installer mit dem angezeigten <code>curl</code>-Befehl herunter, verarbeitet GitHub dabei deine IP-Adresse und die
+  übrigen oben genannten Daten nach seiner eigenen Datenschutzerklärung. Darauf haben wir keinen Einfluss.
+</p>
+
+<h2 id="software">Barynt auf deinem eigenen Server</h2>
+<p>
+  Barynt ist Software, die du selbst betreibst. Was in deiner Installation gespeichert wird, liegt auf deinem Server;
+  wir bekommen davon nichts zu sehen, und für diese Daten bist du selbst verantwortlich. Barynt sendet keine Telemetrie.
+</p>
+<p>
+  Die einzige Verbindung, die Barynt von sich aus aufbaut, ist der <strong>Update-Check</strong>: Dein Server fragt
+  höchstens alle sechs Stunden bei der GitHub-API (<code>api.github.com</code>) nach, ob es eine neuere Version gibt,
+  und zeigt das nur den Administratoren an. GitHub sieht dabei die IP-Adresse deines Servers, aber keine Daten von
+  Personen, die Barynt nutzen. Wir erhalten bei diesem Check nichts. Mit <code>UPDATE_CHECK=false</code> schaltest du
+  ihn ab, siehe <a href="/de/docs/getting-started/config/">Konfiguration</a>.
+</p>
+
+<h2 id="kontakt">Wenn du uns schreibst</h2>
+<p>
+  Schreibst du uns eine E-Mail, verarbeiten wir deine Adresse und deine Nachricht, um dir zu antworten (Art. 6 Abs. 1
+  lit. f DSGVO, bei Anfragen zu einem Vertrag lit. b). Wir löschen sie, wenn die Sache erledigt ist, außer eine
+  gesetzliche Pflicht verlangt, sie länger aufzubewahren.
+</p>
+
+<h2 id="rechte">Deine Rechte</h2>
+<p>Du hast gegenüber uns das Recht auf</p>
+<ul>
+  <li>Auskunft über die Daten, die wir über dich verarbeiten (Art. 15 DSGVO),</li>
+  <li>Berichtigung (Art. 16), Löschung (Art. 17) und Einschränkung der Verarbeitung (Art. 18),</li>
+  <li>Datenübertragbarkeit (Art. 20),</li>
+  <li>Widerspruch gegen eine Verarbeitung, die auf unserem berechtigten Interesse beruht (Art. 21).</li>
+</ul>
+<p>
+  Schreib uns dazu an die Adresse im <a href={legalPath("impressum", true)}>Impressum</a>. Außerdem kannst du dich bei
+  einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), etwa der deines Wohnorts.
+</p>
+
+<p><small>Stand: {updated}</small></p>

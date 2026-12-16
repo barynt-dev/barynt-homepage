@@ -1,0 +1,22 @@
+---
+// The privacy policy (Art. 13 GDPR) at /privacy/ and /de/privacy/: a page of
+// its own (src/layouts/Legal.astro), not part of the docs.
+import PrivacyDe from "../../components/legal/PrivacyDe.astro";
+import PrivacyEn from "../../components/legal/PrivacyEn.astro";
+import Legal from "../../layouts/Legal.astro";
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: "de" } }];
+}
+
+const de = Astro.params.lang === "de";
+---
+
+<Legal
+  de={de}
+  page="privacy"
+  title={de ? "Datenschutzerklärung" : "Privacy policy"}
+  description={de ? "Welche Daten beim Besuch von barynt.dev anfallen und wer sie verarbeitet." : "What data a visit to barynt.dev involves and who processes it."}
+>
+  {de ? <PrivacyDe /> : <PrivacyEn />}
+</Legal>
