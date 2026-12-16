@@ -1,0 +1,16 @@
+/* The site's footer (src/footer.mjs), the same on the start page, in the docs
+   and on the legal pages. Uses the colours of src/styles/tokens.css. Its
+   columns follow the space it has (a container), not the window, so it looks
+   the same in the docs' narrower content column. */
+.site-footer { container-type: inline-size; margin-top: 4rem; border-top: 1px solid var(--outline-variant); font-family: var(--font-ui); }
+.site-footer .wrap { max-width: 76rem; margin: 0 auto; padding: 2.5rem max(16px, env(safe-area-inset-right, 0px)) 3rem max(16px, env(safe-area-inset-left, 0px)); display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 2rem; font-size: 0.875rem; line-height: 1.5; }
+.site-footer h4 { margin: 0 0 0.75rem; font-size: 0.75rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface-variant); font-weight: 500; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.site-footer li { margin: 0; }
+.site-footer a { text-decoration: none; color: var(--on-surface-variant); }
+.site-footer a:hover { color: var(--on-surface); }
+.site-footer .about { display: grid; gap: 0.75rem; align-content: start; color: var(--on-surface-variant); }
+.site-footer .brand { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.1875rem; letter-spacing: -0.02em; color: var(--on-surface); }
+.site-footer .brand svg { width: 1.75rem; height: 1.75rem; }
+.site-footer .small { font-size: 0.75rem; }
+@container (max-width: 760px) { .site-footer .wrap { grid-template-columns: 1fr 1fr; } .site-footer .about { grid-column: 1 / -1; } }

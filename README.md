@@ -75,6 +75,7 @@ BARYNT_DOCS_DIR=../Barynt/docs/guide bun run dev   # http://localhost:4321/docs/
 | `scripts/build.ts`             | Picks the release, reads its notes, fills the template, fetches the docs                                          |
 | `astro.config.mjs`             | Starlight for `/docs/` (and `/de/docs/`), from Barynt's `docs/guide/`                                             |
 | `src/components/`              | Starlight overrides: the start page's top bar, the lead under the title, the edit link                            |
+| `src/footer.mjs`               | The site's one footer (start page, docs, legal pages), styles in `src/styles/footer.css`                           |
 | `src/plugins/`                 | GitHub alerts → callouts, `.md` links, image fallback between languages, `{{version}}`; the sidebar from `_groups.json` |
 | `src/styles/barynt.css`        | Barynt's colours and type on Starlight                                                                            |
 | `src/legal.mjs`, `src/pages/`  | Legal notice and privacy policy (`/impressum/`, `/privacy/`, German under `/de/`), layout in `src/layouts/Legal.astro` |
@@ -116,7 +117,7 @@ when the app's look changes.
 pages of their own, not part of the docs: `src/pages/` with the start page's
 top bar and footer (`src/layouts/Legal.astro`; the colours come from
 `src/styles/tokens.css`, which the build also inlines into the start page).
-They are linked from the footer of the start page and of every docs page. Name, address and e-mail come from `src/legal.mjs`; a build
+They are linked from the site's footer. Name, address and e-mail come from `src/legal.mjs`; a build
 with `SITE_CNAME` set (the deploy) **fails while one of them is empty**, so the
 site never goes out without them. The privacy policy describes what the site
 does: change it with the site (new third-party resources, analytics, a contact

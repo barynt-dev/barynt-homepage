@@ -19,6 +19,7 @@ import { existsSync } from "node:fs";
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join, posix } from "node:path";
 import { marked } from "marked";
+import { siteFooter } from "../src/footer.mjs";
 import { missingOperator } from "../src/legal.mjs";
 
 const REPO = process.env.BARYNT_REPO || "barynt-dev/barynt-web";
@@ -115,8 +116,11 @@ async function main() {
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
   let page = await readFile(new URL("../src/template.html", import.meta.url), "utf8");
   const tokens = await readFile(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
+  const footerCss = await readFile(new URL("../src/styles/footer.css", import.meta.url), "utf8");
   page = page
     .replace("/*__TOKENS__*/", () => tokens)
+    .replace("/*__FOOTER_CSS__*/", () => footerCss)
+    .replace("<!--__FOOTER__-->", () => siteFooter({ version: "__VERSION__", start: true }))
     .replace(/\/\*__RELEASE_DATA__\*\/[\s\S]*?\/\*__END__\*\//, () => json)
     .replaceAll("__RELEASE_TITLE__", escapeHtml(titleEn))
     .replaceAll("__VERSION__", version);

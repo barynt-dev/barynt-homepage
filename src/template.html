@@ -1082,14 +1082,7 @@ html:not([lang="de"]) .langbtn [data-l="en"], html[lang="de"] .langbtn [data-l="
 .cta .acts { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 @media (max-width: 760px) { .cta { grid-template-columns: 1fr; } }
 
-footer { margin-top: 4rem; border-top: 1px solid var(--outline-variant); }
-footer .wrap { padding-block: 2.5rem 3rem; display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 2rem; font-size: 0.875rem; }
-footer h4 { margin: 0 0 0.75rem; font-size: 0.75rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface-variant); font-weight: 500; }
-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
-footer a { text-decoration: none; color: var(--on-surface-variant); }
-footer a:hover { color: var(--on-surface); }
-footer .about { display: grid; gap: 0.75rem; align-content: start; color: var(--on-surface-variant); }
-@media (max-width: 760px) { footer .wrap { grid-template-columns: 1fr 1fr; } footer .about { grid-column: 1 / -1; } }
+/*__FOOTER_CSS__*/
 
 .toast { position: fixed; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 1rem); opacity: 0; padding: 0.625rem 1rem; border-radius: var(--pill); background: var(--on-surface); color: var(--surface); font-size: 0.875rem; font-weight: 600; transition: 0.2s; pointer-events: none; z-index: 40; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -1588,18 +1581,7 @@ claude mcp add --transport http \
   </div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="about">
-      <a class="brand" href="#start"><svg><use href="#logo"/></svg>Barynt</a>
-      <span>The open-source issue tracker you host yourself.</span>
-      <span style="font-size:.75rem">MIT License · v__VERSION__</span>
-    </div>
-    <div><h4>Product</h4><ul><li><a href="#start">Overview</a></li><li><a href="/docs/using-barynt/dashboards/">Dashboards</a></li><li><a href="/docs/using-barynt/shortcuts/">Shortcuts</a></li><li><a href="#releases">Changelog</a></li></ul></div>
-    <div><h4>Docs</h4><ul><li><a href="/docs/getting-started/install/">Installer</a></li><li><a href="/docs/getting-started/compose/">Docker Compose</a></li><li><a href="/docs/getting-started/helm/">Kubernetes</a></li><li><a href="/docs/integrations/mcp/">MCP server</a></li><li><a href="/docs/integrations/api/">REST API</a></li></ul></div>
-    <div><h4>Project</h4><ul><li><a href="https://github.com/barynt-dev/barynt-web" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://github.com/barynt-dev/barynt-web/issues" target="_blank" rel="noopener">Issues</a></li><li><a href="https://github.com/barynt-dev/barynt-web/blob/main/LICENSE" target="_blank" rel="noopener">License</a></li><li><a href="/impressum/">Legal notice</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
-  </div>
-</footer>
+<!--__FOOTER__-->
 
 <dialog class="search-dlg" id="searchDlg" aria-label="Search"><div class="dialog-frame"><button type="button" data-close-modal class="no-tr" id="searchCancel">Cancel</button><div class="search-container"><div id="searchUi"></div></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>

@@ -1,0 +1,30 @@
+---
+// Starlight's page frame, then the site's footer under it, full width: the
+// same footer as on the start page and the legal pages (src/footer.mjs).
+// It sits above the fixed sidebar (z-index) and below the top bar.
+import Default from "@astrojs/starlight/components/PageFrame.astro";
+import { siteFooter } from "../footer.mjs";
+import { VERSION } from "../site.mjs";
+import "../styles/tokens.css";
+import "../styles/footer.css";
+
+const de = Astro.url.pathname.startsWith("/de/");
+---
+
+<Default>
+  <slot name="header" slot="header" />
+  <slot name="sidebar" slot="sidebar" />
+  <slot />
+</Default>
+<div class="b-site-footer"><Fragment set:html={siteFooter({ version: VERSION, de })} /></div>
+
+<style>
+  .b-site-footer {
+    position: relative;
+    z-index: calc(var(--sl-z-index-menu) + 1);
+    background: var(--surface);
+  }
+  .b-site-footer :global(.site-footer) {
+    margin-top: 0;
+  }
+</style>
