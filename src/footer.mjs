@@ -20,6 +20,8 @@ const DE = {
   License: "Lizenz",
   "Legal notice": "Impressum",
   Privacy: "Datenschutz",
+  "Product names and logos are trademarks of their respective owners. Naming them implies no affiliation or endorsement.":
+    "Produktnamen und Logos sind Marken ihrer jeweiligen Inhaber. Ihre Nennung bedeutet keine Verbindung und keine Billigung.",
 };
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -43,6 +45,7 @@ export function siteFooter({ version, de = false, start = false }) {
       <a class="brand" href="${home}"><svg><use href="#logo"/></svg>Barynt</a>
       <span>${esc(t("The open-source issue tracker you host yourself."))}</span>
       <span class="small">${esc(start ? `MIT License · v${version}` : `${t("MIT License")} · v${version}`)}</span>
+      <span class="small">${esc(t("Product names and logos are trademarks of their respective owners. Naming them implies no affiliation or endorsement."))}</span>
     </div>
     ${col("Product", [link(home, "Overview"), link(loc("/docs/using-barynt/dashboards/"), "Dashboards"), link(loc("/docs/using-barynt/shortcuts/"), "Shortcuts"), link(releases, "Changelog")])}
     ${col("Docs", [link(loc("/docs/getting-started/install/"), "Installer"), link(loc("/docs/getting-started/compose/"), "Docker Compose"), link(loc("/docs/getting-started/helm/"), "Kubernetes"), link(loc("/docs/integrations/mcp/"), "MCP server"), link(loc("/docs/integrations/api/"), "REST API")])}
