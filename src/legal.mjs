@@ -2,12 +2,12 @@
 // (Art. 13 GDPR) read these. Fill in every field before the site goes live;
 // a build for the public site (SITE_CNAME set) stops while one is empty.
 export const OPERATOR = {
-  name: "",
-  street: "",
+  name: "Jason Mund",
+  street: "Burgwall 13",
   /** Postcode and town, e.g. "10115 Berlin". */
-  city: "",
+  city: "38444 Wolfsburg",
   country: { de: "Deutschland", en: "Germany" },
-  email: "",
+  email: "jason.mund@gmx.de",
   /** Optional: a second quick way to reach you, besides the e-mail. */
   phone: "",
 };
