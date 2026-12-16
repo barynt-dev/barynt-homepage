@@ -96,7 +96,7 @@ export default defineConfig({
         MobileMenuFooter: "./src/components/MobileMenuFooter.astro",
         PageTitle: "./src/components/PageTitle.astro",
         EditLink: "./src/components/EditLink.astro",
-        PageFrame: "./src/components/PageFrame.astro",
+        Footer: "./src/components/Footer.astro",
       },
       customCss: ["./src/styles/barynt.css"],
       head: [

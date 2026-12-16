@@ -1,7 +1,5 @@
-/* The site's footer (src/footer.mjs), the same on the start page, in the docs
-   and on the legal pages. Uses the colours of src/styles/tokens.css. Its
-   columns follow the space it has (a container), not the window, so it looks
-   the same in the docs' narrower content column. */
+/* The site's footer (src/footer.mjs), the same on the start page and the
+   legal pages. Uses the colours of src/styles/tokens.css. */
 .site-footer { container-type: inline-size; margin-top: 4rem; border-top: 1px solid var(--outline-variant); font-family: var(--font-ui); }
 .site-footer .wrap { max-width: 76rem; margin: 0 auto; padding: 2.5rem max(16px, env(safe-area-inset-right, 0px)) 3rem max(16px, env(safe-area-inset-left, 0px)); display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 2rem; font-size: 0.875rem; line-height: 1.5; }
 .site-footer h4 { margin: 0 0 0.75rem; font-size: 0.75rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-surface-variant); font-weight: 500; }

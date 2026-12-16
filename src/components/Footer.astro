@@ -1,0 +1,33 @@
+---
+// Starlight's footer (edit link, pagination), then the legal links every page
+// of the site carries.
+import Default from "@astrojs/starlight/components/Footer.astro";
+import { legalPath } from "../legal.mjs";
+
+const de = Astro.url.pathname.startsWith("/de/");
+---
+
+<Default />
+<nav class="b-legal" aria-label={de ? "Rechtliches" : "Legal"}>
+  <a href={legalPath("impressum", de)}>{de ? "Impressum" : "Legal notice"}</a>
+  <a href={legalPath("privacy", de)}>{de ? "Datenschutz" : "Privacy"}</a>
+</nav>
+
+<style>
+  .b-legal {
+    display: flex;
+    gap: 1.25rem;
+    justify-content: center;
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    font-size: var(--sl-text-xs);
+  }
+  .b-legal a {
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+  }
+  .b-legal a:hover {
+    color: var(--sl-color-white);
+  }
+</style>

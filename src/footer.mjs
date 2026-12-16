@@ -1,7 +1,7 @@
-// The site's one footer: the start page (scripts/build.ts puts it into
-// src/template.html), the docs (src/components/Footer.astro) and the legal
-// pages (src/layouts/Legal.astro) all render it from here, so it reads the
-// same everywhere. Styles: src/styles/footer.css.
+// The site's footer: the start page (scripts/build.ts puts it into
+// src/template.html) and the legal pages (src/layouts/Legal.astro) render it
+// from here, so it reads the same on both. The docs only carry the legal
+// links (src/components/Footer.astro). Styles: src/styles/footer.css.
 //
 // On the start page it is written in English and translated in the browser
 // by the page's DE dictionary (the German below matches it); its links are
