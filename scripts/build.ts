@@ -114,7 +114,9 @@ async function main() {
   // `<` escaped so nothing in the notes can close the surrounding <script>.
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
   let page = await readFile(new URL("../src/template.html", import.meta.url), "utf8");
+  const tokens = await readFile(new URL("../src/styles/tokens.css", import.meta.url), "utf8");
   page = page
+    .replace("/*__TOKENS__*/", () => tokens)
     .replace(/\/\*__RELEASE_DATA__\*\/[\s\S]*?\/\*__END__\*\//, () => json)
     .replaceAll("__RELEASE_TITLE__", escapeHtml(titleEn))
     .replaceAll("__VERSION__", version);

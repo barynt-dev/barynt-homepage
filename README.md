@@ -77,7 +77,7 @@ BARYNT_DOCS_DIR=../Barynt/docs/guide bun run dev   # http://localhost:4321/docs/
 | `src/components/`              | Starlight overrides: the start page's top bar, the lead under the title, the edit link                            |
 | `src/plugins/`                 | GitHub alerts → callouts, `.md` links, image fallback between languages, `{{version}}`; the sidebar from `_groups.json` |
 | `src/styles/barynt.css`        | Barynt's colours and type on Starlight                                                                            |
-| `src/legal.mjs`, `src/pages/`  | Legal notice and privacy policy (`/impressum/`, `/privacy/`, German under `/de/`): who runs the site, in one place |
+| `src/legal.mjs`, `src/pages/`  | Legal notice and privacy policy (`/impressum/`, `/privacy/`, German under `/de/`), layout in `src/layouts/Legal.astro` |
 | `.github/workflows/deploy.yml` | Build and deploy on dispatch, by hand or on push                                                                  |
 | `public/media/`                | Screenshots and videos of the app, copied into `dist/` as they are                                                |
 | `scripts/capture/`             | Records `public/media/` from a running Barynt                                                                     |
@@ -113,8 +113,10 @@ when the app's look changes.
 ## Legal notice and privacy policy
 
 `/impressum/` and `/privacy/` (German, the binding version, under `/de/`) are
-Starlight pages in `src/pages/`, linked from the footer of the start page and
-of every docs page. Name, address and e-mail come from `src/legal.mjs`; a build
+pages of their own, not part of the docs: `src/pages/` with the start page's
+top bar and footer (`src/layouts/Legal.astro`; the colours come from
+`src/styles/tokens.css`, which the build also inlines into the start page).
+They are linked from the footer of the start page and of every docs page. Name, address and e-mail come from `src/legal.mjs`; a build
 with `SITE_CNAME` set (the deploy) **fails while one of them is empty**, so the
 site never goes out without them. The privacy policy describes what the site
 does: change it with the site (new third-party resources, analytics, a contact

@@ -1,0 +1,22 @@
+---
+import { legalPath } from "../../legal.mjs";
+import Operator from "./Operator.astro";
+---
+
+<p class="note">This is a translation for convenience. The <a href={legalPath("impressum", true)}>German version</a> is the binding one.</p>
+
+<h2>Information according to § 5 DDG (German Digital Services Act)</h2>
+<Operator de={false} />
+
+<h2>Links to other sites</h2>
+<p>
+  This site links to pages run by others, GitHub above all. Their owners alone are responsible for what they show. When
+  we added a link we saw nothing unlawful there; should we learn of anything, we remove the link.
+</p>
+
+<h2>Software</h2>
+<p>
+  Barynt is open source under the <a href="https://github.com/barynt-dev/barynt-web/blob/main/LICENSE">MIT License</a>.
+  If you run Barynt yourself, you are responsible for your installation and the data in it.
+</p>
+<p>How we handle data is described in the <a href={legalPath("privacy", false)}>privacy policy</a>.</p>

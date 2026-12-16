@@ -1,0 +1,21 @@
+---
+import { legalPath } from "../../legal.mjs";
+import Operator from "./Operator.astro";
+---
+
+<h2>Angaben gemäß § 5 DDG</h2>
+<Operator de />
+
+<h2>Haftung für Links</h2>
+<p>
+  Diese Website verlinkt auf Seiten anderer Anbieter, vor allem auf GitHub. Für deren Inhalte sind allein ihre Anbieter
+  verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar; werden uns welche bekannt,
+  entfernen wir den Link.
+</p>
+
+<h2>Software</h2>
+<p>
+  Barynt ist Open Source unter der <a href="https://github.com/barynt-dev/barynt-web/blob/main/LICENSE">MIT-Lizenz</a>.
+  Wer Barynt selbst betreibt, ist für die eigene Installation und die Daten darin selbst verantwortlich.
+</p>
+<p>Wie wir mit Daten umgehen, steht in der <a href={legalPath("privacy", true)}>Datenschutzerklärung</a>.</p>

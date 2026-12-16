@@ -8,8 +8,6 @@ import Symbols from "./Symbols.astro";
 
 const path = Astro.url.pathname;
 const de = path.startsWith("/de/");
-// The legal pages share the docs' layout but aren't docs.
-const inDocs = /^\/(de\/)?docs\//.test(Astro.url.pathname);
 const other = de ? path.slice(3) : `/de${path}`;
 // The start page opens in the language of the docs page you came from.
 const home = de ? "/?lang=de" : "/?lang=en";
@@ -23,7 +21,7 @@ const t = de
   <a class="b-brand" href={home}><svg><use href="#logo" /></svg>Barynt <span class="b-tag">v{VERSION}</span></a>
   <nav class="b-nav">
     <a href={home}>{t.product}</a>
-    <a href={de ? "/de/docs/" : "/docs/"} aria-current={inDocs ? "page" : undefined}>{t.docs}</a>
+    <a href={de ? "/de/docs/" : "/docs/"} aria-current="page">{t.docs}</a>
     <a href={`${home}#releases`}>{t.log}</a>
   </nav>
   <div class="b-search"><Search /></div>

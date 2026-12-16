@@ -5,9 +5,7 @@ import Operator from "./Operator.astro";
 const updated = new Date(PRIVACY_UPDATED).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 ---
 
-<p>
-  <em>This is a translation for convenience. The <a href={legalPath("privacy", true)}>German version</a> is the binding one.</em>
-</p>
+<p class="note">This is a translation for convenience. The <a href={legalPath("privacy", true)}>German version</a> is the binding one.</p>
 <p>
   In short: barynt.dev is a static website. It sets no cookies, counts no visits, shows no ads and loads nothing from
   other servers. We ourselves store no data about you. What happens when you open it anyway is described here.

@@ -1,31 +1,22 @@
 ---
-// The privacy policy (Art. 13 GDPR) at /privacy/ and /de/privacy/. The German
-// page is the binding one; the English one translates it.
-import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+// The privacy policy (Art. 13 GDPR) at /privacy/ and /de/privacy/: a page of
+// its own (src/layouts/Legal.astro), not part of the docs.
 import PrivacyDe from "../../components/legal/PrivacyDe.astro";
 import PrivacyEn from "../../components/legal/PrivacyEn.astro";
+import Legal from "../../layouts/Legal.astro";
 
 export function getStaticPaths() {
   return [{ params: { lang: undefined } }, { params: { lang: "de" } }];
 }
 
 const de = Astro.params.lang === "de";
-const headings = (
-  de
-    ? [["verantwortlicher", "Verantwortlicher"], ["hosting", "Hosting und Server-Logs"], ["ressourcen", "Schriften und andere Ressourcen"], ["speicher", "Einstellungen im Browser"], ["suche", "Suche"], ["github", "Links zu GitHub und der Installer"], ["software", "Barynt auf deinem eigenen Server"], ["kontakt", "Wenn du uns schreibst"], ["rechte", "Deine Rechte"]]
-    : [["controller", "Controller"], ["hosting", "Hosting and server logs"], ["resources", "Fonts and other resources"], ["storage", "Settings in your browser"], ["search", "Search"], ["github", "Links to GitHub and the installer"], ["software", "Barynt on your own server"], ["contact", "If you write to us"], ["rights", "Your rights"]]
-).map(([slug, text]) => ({ depth: 2, slug, text }));
 ---
 
-<StarlightPage
-  frontmatter={{
-    title: de ? "Datenschutzerklärung" : "Privacy policy",
-    description: de ? "Welche Daten beim Besuch von barynt.dev anfallen und wer sie verarbeitet." : "What data a visit to barynt.dev involves and who processes it.",
-    pagefind: false,
-    prev: false,
-    next: false,
-  }}
-  headings={headings}
+<Legal
+  de={de}
+  page="privacy"
+  title={de ? "Datenschutzerklärung" : "Privacy policy"}
+  description={de ? "Welche Daten beim Besuch von barynt.dev anfallen und wer sie verarbeitet." : "What data a visit to barynt.dev involves and who processes it."}
 >
   {de ? <PrivacyDe /> : <PrivacyEn />}
-</StarlightPage>
+</Legal>

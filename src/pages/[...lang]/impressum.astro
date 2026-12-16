@@ -1,9 +1,9 @@
 ---
-// The legal notice (Impressum, § 5 DDG) at /impressum/ and /de/impressum/.
-// The German page is the binding one; the English one translates it.
-import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
-import Operator from "../../components/legal/Operator.astro";
-import { legalPath } from "../../legal.mjs";
+// The legal notice (Impressum, § 5 DDG) at /impressum/ and /de/impressum/:
+// a page of its own (src/layouts/Legal.astro), not part of the docs.
+import ImpressumDe from "../../components/legal/ImpressumDe.astro";
+import ImpressumEn from "../../components/legal/ImpressumEn.astro";
+import Legal from "../../layouts/Legal.astro";
 
 export function getStaticPaths() {
   return [{ params: { lang: undefined } }, { params: { lang: "de" } }];
@@ -12,62 +12,11 @@ export function getStaticPaths() {
 const de = Astro.params.lang === "de";
 ---
 
-<StarlightPage
-  frontmatter={{
-    title: de ? "Impressum" : "Legal notice",
-    description: de ? "Wer barynt.dev betreibt und wie du uns erreichst." : "Who runs barynt.dev and how to reach us.",
-    pagefind: false,
-    tableOfContents: false,
-    prev: false,
-    next: false,
-  }}
+<Legal
+  de={de}
+  page="impressum"
+  title={de ? "Impressum" : "Legal notice"}
+  description={de ? "Wer barynt.dev betreibt und wie du uns erreichst." : "Who runs barynt.dev and how to reach us."}
 >
-  {
-    de ? (
-      <>
-        <h2>Angaben gemäß § 5 DDG</h2>
-        <Operator de={de} />
-        <h2>Haftung für Links</h2>
-        <p>
-          Diese Website verlinkt auf Seiten anderer Anbieter, vor allem auf GitHub. Für deren Inhalte sind allein ihre
-          Anbieter verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar; werden uns welche
-          bekannt, entfernen wir den Link.
-        </p>
-        <h2>Software</h2>
-        <p>
-          Barynt ist Open Source unter der{" "}
-          <a href="https://github.com/barynt-dev/barynt-web/blob/main/LICENSE">MIT-Lizenz</a>. Wer Barynt selbst
-          betreibt, ist für die eigene Installation und die Daten darin selbst verantwortlich.
-        </p>
-        <p>
-          Wie wir mit Daten umgehen, steht in der <a href={legalPath("privacy", true)}>Datenschutzerklärung</a>.
-        </p>
-      </>
-    ) : (
-      <>
-        <p>
-          <em>
-            This is a translation for convenience. The <a href={legalPath("impressum", true)}>German version</a> is the
-            binding one.
-          </em>
-        </p>
-        <h2>Information according to § 5 DDG (German Digital Services Act)</h2>
-        <Operator de={de} />
-        <h2>Links to other sites</h2>
-        <p>
-          This site links to pages run by others, GitHub above all. Their owners alone are responsible for what they
-          show. When we added a link we saw nothing unlawful there; should we learn of anything, we remove the link.
-        </p>
-        <h2>Software</h2>
-        <p>
-          Barynt is open source under the{" "}
-          <a href="https://github.com/barynt-dev/barynt-web/blob/main/LICENSE">MIT License</a>. If you run Barynt
-          yourself, you are responsible for your installation and the data in it.
-        </p>
-        <p>
-          How we handle data is described in the <a href={legalPath("privacy", false)}>privacy policy</a>.
-        </p>
-      </>
-    )
-  }
-</StarlightPage>
+  {de ? <ImpressumDe /> : <ImpressumEn />}
+</Legal>
