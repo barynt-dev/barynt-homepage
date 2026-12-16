@@ -1,9 +1,7 @@
 <title>Barynt: the issue tracker you host yourself</title>
 <meta name="description" content="Barynt is an open-source issue tracker you host yourself.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 /* Layout concept: the start page IS a Barynt dashboard — features sit as
    widgets on the app's square 8/4/2-column grid; the docs reuse the same
@@ -1709,7 +1707,7 @@ claude mcp add --transport http \
     </div>
     <div><h4>Product</h4><ul><li><a href="#start">Overview</a></li><li><a href="/docs/using-barynt/dashboards/">Dashboards</a></li><li><a href="/docs/using-barynt/shortcuts/">Shortcuts</a></li><li><a href="#releases">Changelog</a></li></ul></div>
     <div><h4>Docs</h4><ul><li><a href="/docs/getting-started/install/">Installer</a></li><li><a href="/docs/getting-started/compose/">Docker Compose</a></li><li><a href="/docs/getting-started/helm/">Kubernetes</a></li><li><a href="/docs/integrations/mcp/">MCP server</a></li><li><a href="/docs/integrations/api/">REST API</a></li></ul></div>
-    <div><h4>Project</h4><ul><li><a href="https://github.com/barynt-dev/barynt-web" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://github.com/barynt-dev/barynt-web/issues" target="_blank" rel="noopener">Issues</a></li><li><a href="https://github.com/barynt-dev/barynt-web/blob/main/LICENSE" target="_blank" rel="noopener">License</a></li></ul></div>
+    <div><h4>Project</h4><ul><li><a href="https://github.com/barynt-dev/barynt-web" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://github.com/barynt-dev/barynt-web/issues" target="_blank" rel="noopener">Issues</a></li><li><a href="https://github.com/barynt-dev/barynt-web/blob/main/LICENSE" target="_blank" rel="noopener">License</a></li><li><a href="/impressum/">Legal notice</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
   </div>
 </footer>
 
@@ -2632,9 +2630,9 @@ claude mcp add --transport http \
   $("#searchBtn").addEventListener("click", openSearch);
   $("#searchCancel").addEventListener("click", closeSearch);
   searchLabels();
-  // Docs links follow the page's language.
+  // Docs and legal links follow the page's language.
   document.addEventListener("click", (e) => {
-    const a = e.target.closest('a[href^="/docs/"]');
+    const a = e.target.closest('a[href^="/docs/"], a[href="/impressum/"], a[href="/privacy/"]');
     if (a && LANG === "de") { e.preventDefault(); location.href = "/de" + a.getAttribute("href"); }
   });
   matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => applyMedia());
@@ -2977,6 +2975,8 @@ claude mcp add --transport http \
 "Installer": "Installer",
 "Docker Compose": "Docker Compose",
 "License": "Lizenz",
+"Legal notice": "Impressum",
+"Privacy": "Datenschutz",
 "Getting started": "Erste Schritte",
 "Introduction": "Einführung",
 "New": "Neu",

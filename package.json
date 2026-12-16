@@ -5,11 +5,14 @@
   "scripts": {
     "build": "bun scripts/build.ts && bun --bun astro build",
     "dev": "bun scripts/build.ts && bun --bun astro dev",
-    "preview": "bun --bun astro preview"
+    "preview": "bun --bun astro preview --port 4322",
+    "dev:local": "BARYNT_DOCS_DIR=${BARYNT_DOCS_DIR:-../barynt-web/docs/guide} bun run dev"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.3.5",
     "@astrojs/starlight": "0.42.7",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "astro": "7.4.4",
     "marked": "14.1.4",
     "pagefind": "1.5.2",

@@ -1,0 +1,30 @@
+---
+// Name, address and contact of whoever runs the site (src/legal.mjs). Empty
+// fields show as a visible placeholder, so a local preview makes them obvious.
+import { OPERATOR } from "../../legal.mjs";
+
+interface Props { de: boolean; contact?: boolean }
+const { de, contact = true } = Astro.props;
+const or = (v: string, label: string) => v.trim() || `[${label}]`;
+const email = OPERATOR.email.trim();
+---
+
+<p>
+  {or(OPERATOR.name, de ? "Name" : "Name")}<br />
+  {or(OPERATOR.street, de ? "Straße und Hausnummer" : "Street and number")}<br />
+  {or(OPERATOR.city, de ? "PLZ und Ort" : "Postcode and town")}<br />
+  {de ? OPERATOR.country.de : OPERATOR.country.en}
+</p>
+{
+  contact && (
+    <p>
+      {de ? "E-Mail" : "Email"}: {email ? <a href={`mailto:${email}`}>{email}</a> : `[${de ? "E-Mail" : "Email"}]`}
+      {OPERATOR.phone.trim() && (
+        <>
+          <br />
+          {de ? "Telefon" : "Phone"}: <a href={`tel:${OPERATOR.phone.replace(/[^\d+]/g, "")}`}>{OPERATOR.phone}</a>
+        </>
+      )}
+    </p>
+  )
+}
