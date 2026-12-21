@@ -8,6 +8,8 @@ name: Build and deploy
 # - Actions → "Build and deploy" → Run workflow: by hand, optionally for a
 #   given version (empty = the newest published release).
 # - A push to main (template or build changes) rebuilds for the newest release.
+# - Once a month, the same: keeps `Expires` in /.well-known/security.txt
+#   (set at build time, 180 days ahead) from running out between releases.
 #
 # The docs are Barynt's docs/guide/ at the same tag (Starlight, /docs/).
 
@@ -22,6 +24,8 @@ on:
         type: string
   push:
     branches: [main]
+  schedule:
+    - cron: "17 4 1 * *"
 
 permissions:
   contents: read
@@ -63,6 +67,8 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # v3 packs dot folders too (/.well-known/security.txt); check that
+      # before moving to a version that leaves hidden files out.
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

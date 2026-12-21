@@ -54,6 +54,7 @@ machine by hostname (`http://devserver:4321`). Vite only answers known hosts:
 `localhost` and `devserver`; add others with `DEV_ALLOWED_HOSTS=name1,name2`.
 
 `scripts/build.ts` prepares the release (start page → `public/index.html`,
+`/.well-known/security.txt` (RFC 9116) with a fresh `Expires`,
 release images, Barynt's `docs/guide/` and `docs/dev/` at the tag → `.barynt/`), then
 `astro build` builds everything into `dist/`. Set `GITHUB_TOKEN` if you hit
 the API's rate limit.

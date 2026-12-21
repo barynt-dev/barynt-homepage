@@ -152,6 +152,8 @@ ${page}
     await writeFile(out, new Uint8Array(await res.arrayBuffer()));
   }
   if (process.env.SITE_CNAME) await writeFile("public/CNAME", `${process.env.SITE_CNAME}\n`);
+  await mkdir("public/.well-known", { recursive: true });
+  await writeFile("public/.well-known/security.txt", securityTxt(new Date()));
   await copyFonts();
 
   let docs = "";
@@ -280,6 +282,25 @@ async function prepareDevDocs(src: string, guide: string, ref: string): Promise<
   if (!withDev.development) withDev.development = { en: "Development", de: "Entwicklung" };
   await writeFile(groupsFile, JSON.stringify(withDev, null, 2));
   return count;
+}
+
+/** `/.well-known/security.txt` (RFC 9116, BARY-276): where to report a
+ *  vulnerability in Barynt: the same private GitHub form and policy every
+ *  Barynt installation lists (`lib/security-txt.ts` in barynt-web). `Expires`
+ *  is set from the build, 180 days ahead; the deploy workflow rebuilds once a
+ *  month, so the file never runs out between releases. `Canonical` only
+ *  with a custom domain (SITE_CNAME), the address the file is served at. */
+function securityTxt(now: Date): string {
+  const expires = new Date(now.getTime() + 180 * 86_400_000);
+  expires.setUTCHours(0, 0, 0, 0);
+  const lines = [
+    `Contact: https://github.com/${REPO}/security/advisories/new`,
+    `Expires: ${expires.toISOString().replace(".000Z", "Z")}`,
+    `Policy: https://github.com/${REPO}/blob/main/SECURITY.md`,
+    "Preferred-Languages: en, de",
+  ];
+  if (process.env.SITE_CNAME) lines.push(`Canonical: https://${process.env.SITE_CNAME}/.well-known/security.txt`);
+  return `${lines.join("\n")}\n`;
 }
 
 /** Icons, canonical address and link-preview tags of the start page. The
